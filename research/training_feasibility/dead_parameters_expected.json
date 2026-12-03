@@ -1,0 +1,37 @@
+{
+ "label": "expected structurally-unused parameters (pinned icefall f8c8578c; Zipformer2EncoderLayer.bypass_scale, zipformer.py l.657-658 '# TODO: remove it')",
+ "derivation": "layer count per stack [2,2,3,4,3,2]; stacks with downsampling_factor != 1 wrap the layers in an inner 'encoder.' module (stack 0 only has factor 1); formula verified against run_2 evidence",
+ "A1": [
+  "encoder.encoders.0.layers.0.bypass_scale",
+  "encoder.encoders.0.layers.1.bypass_scale",
+  "encoder.encoders.1.encoder.layers.0.bypass_scale",
+  "encoder.encoders.1.encoder.layers.1.bypass_scale",
+  "encoder.encoders.2.encoder.layers.0.bypass_scale",
+  "encoder.encoders.2.encoder.layers.1.bypass_scale",
+  "encoder.encoders.2.encoder.layers.2.bypass_scale",
+  "encoder.encoders.3.encoder.layers.0.bypass_scale",
+  "encoder.encoders.3.encoder.layers.1.bypass_scale",
+  "encoder.encoders.3.encoder.layers.2.bypass_scale",
+  "encoder.encoders.3.encoder.layers.3.bypass_scale",
+  "encoder.encoders.4.encoder.layers.0.bypass_scale",
+  "encoder.encoders.4.encoder.layers.1.bypass_scale",
+  "encoder.encoders.4.encoder.layers.2.bypass_scale",
+  "encoder.encoders.5.encoder.layers.0.bypass_scale",
+  "encoder.encoders.5.encoder.layers.1.bypass_scale"
+ ],
+ "A3b": [
+  "encoder.encoders.2.encoder.layers.0.bypass_scale",
+  "encoder.encoders.2.encoder.layers.1.bypass_scale",
+  "encoder.encoders.2.encoder.layers.2.bypass_scale",
+  "encoder.encoders.3.encoder.layers.0.bypass_scale",
+  "encoder.encoders.3.encoder.layers.1.bypass_scale",
+  "encoder.encoders.3.encoder.layers.2.bypass_scale",
+  "encoder.encoders.3.encoder.layers.3.bypass_scale",
+  "encoder.encoders.4.encoder.layers.0.bypass_scale",
+  "encoder.encoders.4.encoder.layers.1.bypass_scale",
+  "encoder.encoders.4.encoder.layers.2.bypass_scale",
+  "encoder.encoders.5.encoder.layers.0.bypass_scale",
+  "encoder.encoders.5.encoder.layers.1.bypass_scale"
+ ],
+ "A3a": []
+}

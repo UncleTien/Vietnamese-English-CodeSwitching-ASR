@@ -1,0 +1,7 @@
+{
+ "schema": "g3.amendment/1",
+ "amends": "g3_protocol_v1.json (unchanged)",
+ "written": "2026-11-28 after stage B results, before the stage C submission",
+ "stage_C_per_protocol": "finalists = C (proposed) and the best uniform control among A1/L/A3a meeting T2 in stage B: only L met T2, so the control is L. Seeds 1 and 2, 4 epochs, same LR as stage B.",
+ "changes": [{"id": "AM2-1", "type": "SUPPLEMENTARY_ARM_POST_HOC", "change": "also run C keyword-balanced with seeds 1 and 2", "reason": "C+KBS met T1-T3 in stage B; two more seeds describe its stability and the KBS-vs-uniform difference. Queued AFTER the four pre-registered runs so they are dropped first if time runs out.", "consequence": "reported as supplementary; it is not used to choose anything"}]
+}

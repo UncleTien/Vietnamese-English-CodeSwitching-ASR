@@ -1,0 +1,199 @@
+{
+ "schema": "g5.protocol/1",
+ "status": "FROZEN_BEFORE_ANY_TEST_AUDIO_WAS_DOWNLOADED_AND_BEFORE_ANY_TEST_RESULT (2026-11-29 10:04 local). Never edit; technical changes go to a separate amendment with the reason and the time relative to results.",
+ "authorization": "research/training_feasibility/authorization/g5_authorization_2026-11-29.md",
+ "rights": {
+  "internal_test": "nhatminh/code_switch_OM@21beffb1: no public licence; USER_ATTESTATION (g0_rights_confirmation_2026-11-26.md): research use in ExerciseZCA, audio processing, temporary private storage, internal evaluation; plus the G5 authorization. Private local storage only; no redistribution",
+  "fleurs_test": "google/fleurs@70bb2e84: CC BY 4.0 (README at the pinned revision, sha256 688f79f2a5c731af...)"
+ },
+ "models": [
+  {
+   "id": "A0",
+   "label": "pretrained Gipformer",
+   "kind": "pretrained",
+   "role": "baseline",
+   "weights": {
+    "path": "(pinned pretrained model.pt, revision dd9227dc)",
+    "sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2"
+   },
+   "dev_run": "A0"
+  },
+  {
+   "id": "CSSVD",
+   "label": "CSSVD uniform, G3 seed 0",
+   "kind": "cssvd_x86_merged",
+   "role": "control (supplementary)",
+   "adapter": {
+    "path": "checkpoints/g3/stageB/g3_ckpt_StageB1core/g3b-C-u-s0.pt",
+    "sha256": "6a52a8d98fe95e373cdbdeafb17340ff9d45bb12259b1cccbc70aa6377a9bdac"
+   },
+   "weights": {
+    "path": "checkpoints/g3/merged_x86/g3b-C-u-s0.merged.pt",
+    "sha256": "a43c5f2c98379bb7d9995fb9e168c98937a36a81ce9a15fbab5b74972823164b"
+   },
+   "dev_run": "g3b-C-u-s0"
+  },
+  {
+   "id": "CSSVD_KBS",
+   "label": "CSSVD + KBS, G3 seed 0",
+   "kind": "cssvd_x86_merged",
+   "role": "control (confirmatory comparator)",
+   "adapter": {
+    "path": "checkpoints/g3/stageB/g3_ckpt_StageB1abl/g3b-C-kbs-s0.pt",
+    "sha256": "c49d066ca489e5e526c58f7adc2ce2f84ce0eabcbdb4990481ea4bc7e1c879f9"
+   },
+   "weights": {
+    "path": "checkpoints/g3/merged_x86/g3b-C-kbs-s0.merged.pt",
+    "sha256": "428d9560f76c1bbc329a79f0a59f651fef633f8324cf23a1b83cee80305eb78c"
+   },
+   "dev_run": "g3b-C-kbs-s0"
+  },
+  {
+   "id": "E1",
+   "label": "E1 finalist interp-hi-a040",
+   "kind": "full",
+   "role": "control (confirmatory comparator)",
+   "weights": {
+    "path": "checkpoints/g4/interp/interp-hi-a040.pt",
+    "sha256": "885b4fb9cc4c55adcfc354f2ac74d89dabb4e24a61245a8c6d69d3ad1fb0cb22"
+   },
+   "dev_run": "interp-hi-a040"
+  },
+  {
+   "id": "E3",
+   "label": "E3 finalist interp-e3-a050 (PRIMARY)",
+   "kind": "full",
+   "role": "PRIMARY, the only model being confirmed",
+   "weights": {
+    "path": "checkpoints/g4/interp/interp-e3-a050.pt",
+    "sha256": "14063c6db821e8461811dd3aa3406dc3d6bbb7c586be77ed2dae7c15da65d01f"
+   },
+   "dev_run": "interp-e3-a050"
+  },
+  {
+   "id": "A1_LOW",
+   "label": "Full FT low LR, G3 seed 0 (post-hoc supplementary arm of G3)",
+   "kind": "full",
+   "role": "control (supplementary)",
+   "weights": {
+    "path": "checkpoints/g3/stageB/g3_ckpt_StageB1abl/g3b-A1sup-lrp00045-u-s0.pt",
+    "sha256": "bcaf4cbafb711c276e68e9f3d517d7941987363d27b30f161bc6e30efbec1e67"
+   },
+   "dev_run": "g3b-A1sup-lrp00045-u-s0"
+  }
+ ],
+ "primary_model": "E3",
+ "no_reselection": "the other five are controls; no model, coefficient, epoch, decoding option or criterion changes after any test result",
+ "tokenizer": {
+  "path": "research/dataset_v2/outputs/tokenizer_artifacts/bpe.model",
+  "sha256": "289dbb44527c13c419ae3a4d8ce6a349f01a97f8777e69934a77e3692d2f10db"
+ },
+ "decoding": "same as G3/G4: Lhotse Fbank 80 (dither 0), CPU fp32, icefall f8c8578c greedy_search_batch, batches = G3 composition (sorted by (-samples, id), <= 30000 padded frames); no LM, hotword, biasing; CSSVD models use the x86-materialised weights",
+ "scorer": "unchanged: prep_v2 normaliser (symmetric), g3.metrics strict/normalized keyword policy v1, KFP proxy with the frozen TRAIN strict vocabulary (1,922 types); keyword-frequency groups from TRAIN transcripts only (frequent >=20, medium 5-19, rare 1-4, train_unseen 0)",
+ "internal_test": {
+  "membership": "audio_pipeline/outputs/experiment_candidates/exp1_p2_v1/internal_test_candidate.jsonl.gz (frozen policy exp1-p2-v1; expected 4,617 of the 4,983 split rows)",
+  "membership_file_sha256": "07c713e2d404a24e8af01824ed398ea3b78a00e460f53615226c724bd8279fdf",
+  "source": "audio column of the parquet row groups of nhatminh/code_switch_OM@21beffb18c4974550a4bec66adb59c516cad1947 that contain member rows; other rows in those groups are discarded in memory; converted with the SAME function as pool A (g14.core.to_canonical_pcm16: 16 kHz mono PCM16)",
+  "references": "manifest normalized_text; MACHINE-GENERATED; human reference audit NOT_PERFORMED; never edited",
+  "exclusions_applied_before_any_decoding": [
+   "audio fails to decode",
+   "frozen audio_policy.classify effect != OK (same rule as pool A; includes clipping fraction >= 1%)",
+   "normalized or raw transcript empty, disallowed alphabet, or <unk> under the Gipformer tokenizer",
+   "target longer than encoder output (same rule as pool A, for parity with validation)",
+   "exact canonical-PCM16 SHA-256 equal to any pool-A train or validation clip",
+   "near-duplicate (G1.4 Haitsma-Kalker detector, block BER < 0.35) of any pool-A train or validation clip"
+  ],
+  "analysis_sets": {
+   "primary": "members surviving all exclusions",
+   "sensitivity": "every member that decodes and has a usable reference (duplicates and audio-policy exclusions included)"
+  },
+  "integrity_gate": "report separation of channel_id, youtube_id, group_id and exact normalised transcript against pool-A train and validation. STOP and ask if: member count != 4,617, any channel/video/group overlap with pool-A train, row-group layout differs from the recorded evidence, or more than 10 % of members are excluded"
+ },
+ "fleurs_test": {
+  "files": {
+   "data/vi_vn/test.tsv": {
+    "git_blob_sha1": "5e6d9d0bb2252181c78080eb80d5c0af09b5c42f"
+   },
+   "data/vi_vn/audio/test.tar.gz": {
+    "sha256": "b359261216ef14b8eea159abce794e270c2a0be903218cf1e1e8f7c7c1565b5c"
+   }
+  },
+  "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "parser": "same columns as FLEURS dev (id, file, raw, transcription at column index 3)",
+  "exclusions": [
+   "same rule as dev: PCM16 SHA-256 equal to a pool-A train clip, or normalised text equal to a train transcript"
+  ],
+  "reported": "overlap with FLEURS dev by sentence id and by audio hash (sensitivity analysis excluding shared sentence ids)",
+  "cluster": "sentence id (no speaker id is available)"
+ },
+ "metrics": {
+  "primary": "strict keyword recall on internal_test (primary set)",
+  "secondary": [
+   "WER",
+   "CER",
+   "normalized keyword recall",
+   "frequent/medium/rare/train_unseen recall with hits, occurrences and keyword types",
+   "S/D/I",
+   "KFP"
+  ],
+  "vietnamese": "FLEURS test WER (and CER)"
+ },
+ "statistics": {
+  "bootstrap": "paired cluster bootstrap, B=10000, seed 0, percentile 95% CI; internal_test cluster = channel_id (sensitivity: group_id); FLEURS cluster = sentence id",
+  "p_value": "two-sided bootstrap p = min(1, 2*min((1+#{d* <= 0})/(B+1), (1+#{d* >= 0})/(B+1)))",
+  "interpretation": "CIs reflect resampling of evaluation clusters only; not training-seed variance, reference error or domain shift"
+ },
+ "confirmatory_hierarchy": {
+  "H1": "E3 vs A0, strict keyword recall: PASS iff T1 (difference >= +5.0 points AND 95% CI excludes 0)",
+  "gate": "H2 are tested only if H1 passes; otherwise they are descriptive",
+  "H2_family_holm": {
+   "members": [
+    "E3 - CSSVD_KBS",
+    "E3 - E1"
+   ],
+   "metric": "strict keyword recall",
+   "alpha": 0.05,
+   "superiority": "claimed only if the Holm-adjusted p < 0.05 AND the difference is positive; otherwise 'not demonstrated' (never 'equivalent')"
+  },
+  "supplementary_descriptive": [
+   "E3 - CSSVD",
+   "E3 - A1_LOW",
+   "every other metric and comparison"
+  ],
+  "multiplicity": "no correction outside H2; supplementary results are labelled descriptive and support no superiority claim"
+ },
+ "criteria_on_test": {
+  "T1": "as frozen, against A0 on the same internal_test set",
+  "T2": "WER(model, FLEURS test) - WER(A0, FLEURS test) <= 0.5 points (point estimate). The dev threshold 7.2256 % is NOT used",
+  "T2_non_inferiority": "separate analysis: non-inferiority at margin +0.5 points is shown only if the upper limit of the paired 95% CI of the difference is <= +0.5",
+  "T3": "KFP(model) - KFP(A0) <= 0.5 points on internal_test, same definition and vocabulary",
+  "T4_T5": "not applicable to G5 (single seed per G4 model); historical G3 verdicts unchanged"
+ },
+ "conclusion_rules": {
+  "E3_keyword_improvement_confirmed": "H1 passes",
+  "E3_vietnamese_preservation": "report T2 point verdict and NI verdict separately",
+  "E3_overall_confirmed": "H1 and T2 and T3 all pass; if T2 passes only by point estimate (NI not shown) say so",
+  "E3_better_than_control": "only via H2 for CSSVD_KBS and E1"
+ },
+ "missing_invalid": "every analysed utterance must have a hypothesis from every model; an empty hypothesis counts as errors; no per-model exclusion; if any model cannot be decoded the confirmatory analysis is not run and this is reported",
+ "evaluation_order": {
+  "decode": "internal_test then FLEURS test; models in the order A0, E3, CSSVD_KBS, E1, CSSVD, A1_LOW",
+  "blinding": "no metric is computed on any test set until all 12 hypothesis files exist, are hashed and made read-only; then one scoring pass"
+ },
+ "preflight": "before test decoding: all six models load from hash-verified files; E3 re-computed from its two sources must be bit-identical to the stored file; each model decodes FLEURS dev and is compared token-wise with its stored dev hypotheses. Pass: full-precision models (A0, A1_LOW, E1, E3) 361/361 identical; CSSVD models (x86 weights decoded on arm64, previously verified on 330 validation utterances only) >= 99 % identical and |WER difference| <= 0.1 point, exact counts reported. Failure = stop",
+ "failure_handling": "a technical failure (crash, corrupted file, bug shown by evidence that does not involve test metrics) may be fixed and the affected step re-run, recorded in an amendment; no re-run motivated by a result",
+ "selection_bias_analysis_dev_only": {
+  "data": "stored validation and FLEURS-dev hypotheses of the 33 G4 candidates",
+  "method": "B=2000 cluster bootstrap (validation: channel; FLEURS dev: sentence id), seed 0: apply the frozen selection rule (T2, T3 relative to A0 on the in-bag sample; max strict keyword recall; ties within 1.0 point by lower FLEURS WER) on in-bag clusters, evaluate the selected candidate on out-of-bag clusters (keyword gain vs A0 and vs CSSVD_KBS, FLEURS WER difference vs A0); optimism = mean(in-bag - out-of-bag)",
+  "label": "PARTIAL / CONDITIONAL: the candidate set is held fixed; the adaptive E1 refinement, the E3 source choice and the E3 alphas are not re-generated"
+ },
+ "after_lock": "test error analysis is diagnostic only; once used to design anything, internal_test and FLEURS test are observed data and cannot confirm a later model",
+ "not_authorised": [
+  "training",
+  "GPU",
+  "E4",
+  "E2 epoch 4",
+  "Gipbench re-run",
+  "changing the E3 model, datasets, references or frozen G3/G4 criteria"
+ ]
+}

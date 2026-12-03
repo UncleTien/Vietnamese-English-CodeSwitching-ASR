@@ -1,0 +1,63 @@
+{
+ "schema": "g2.acceptance_criteria/1",
+ "status": "FROZEN_BEFORE_ANY_G2_EXECUTION (2026-11-27). Never edit after results. G2 is a MEASUREMENT: there is no WER or keyword-recall threshold.",
+ "scope": "Baseline inference of the pretrained Gipformer 1.5 68M RNN-T. No weight update, no LM, no hotword.",
+ "budget": {
+  "gpu_hours_max_total": 1.0,
+  "submissions": {
+   "main": 1,
+   "fallback_max": 1,
+   "fallback_only_if": "an identified technical defect, fixed, with new notebook and authorization; fallback timeout <= 3600 s minus the main run's wall time"
+  },
+  "accelerator": "NvidiaTeslaT4 (T4 x2 session; one GPU used)",
+  "main_kernel_timeout_s": 2400,
+  "stage_deadline_s": 1650,
+  "runtime_estimate": "NOT_MEASURED for decoding on this pipeline. No quarantined timing or prediction is used. Environment setup took about 2-3 minutes in this project's own CPU kernels. The hard timeout and the in-stage time guard bound the spend"
+ },
+ "phase_priority": [
+  "validation greedy (primary)",
+  "greedy determinism",
+  "validation modified_beam_search beam 4",
+  "beam determinism",
+  "FLEURS greedy",
+  "FLEURS beam"
+ ],
+ "decode": {
+  "features": "lhotse Fbank 80, defaults (dither 0, snip_edges False), padding value log(1e-10)",
+  "functions": "icefall greedy_search_batch and modified_beam_search(beam=4) at f8c8578c9dbfa1183cc949b89b5d21bd33aa2ce1, unmodified",
+  "precision": "fp32",
+  "batching": "sorted by (-num_samples, sample_id); batch padded frames <= 30000"
+ },
+ "abort_guard": "after the first greedy batch: stop if more than half of the hypotheses are empty or the token-level word error rate on that batch exceeds 0.90 (only a broken pipeline does that); this is a technical guard, not a quality threshold",
+ "mandatory": {
+  "A1_pins": "checkpoint, tokenizer, icefall commit, dataset SHA256SUMS and every validation file hash equal the pins",
+  "A2_complete": "every one of the 1,436 validation utterances decoded exactly once by greedy; the same for beam 4 if that phase is reported",
+  "A3_determinism": "re-decoding the first batches covering at least 200 utterances gives identical token sequences, for each reported decoding configuration",
+  "A4_scorer": "scoring code has unit tests with positive controls; keyword matching equals keyword_policy_reference.py; the same normalisation (prep_v2.textnorm) is applied to references and hypotheses",
+  "A5_isolation_and_no_update": "no internal_test or benchmark data is read by the kernel; model parameters are identical before and after; no gradients",
+  "A6_reporting": "every metric with numerator, denominator, exclusions and an uncertainty interval where defined; unmet prerequisites => NOT_MEASURABLE",
+  "A7_evidence": "evidence ZIP holds no audio or weights; hypotheses (model output text) are private and kept in the private kernel output and the local repo only"
+ },
+ "fleurs": {
+  "conditions": "revision 70bb2e84b976b7e960aa89f1c648e09c59f894dd; ONLY data/vi_vn/dev.tsv and audio/dev.tar.gz; file hashes equal the pins; overlap check against dataset v1 train (canonical PCM16 hash and exact normalised transcript) with matches excluded; file-hash comparison with benchmark manifests (identifiers/hashes only) run locally; NOT used to select anything",
+  "if_any_condition_fails": "NOT_MEASURABLE"
+ },
+ "metrics": {
+  "validation": [
+   "WER",
+   "CER (characters without spaces)",
+   "metadata keyword recall strict and space-insensitive (policy v1)",
+   "by keyword frequency in dataset v1 train: 0, 1-4, 5-19, >=20",
+   "seen vs unseen keywords",
+   "English error analysis (HEURISTIC where it uses heuristic spans)",
+   "near-duplicate sensitivity (1/k weights and one per cluster)",
+   "reference-uncertainty indicators"
+  ],
+  "intervals": "bootstrap over channels, 2000 resamples, seed 0, percentile 95%",
+  "NOT_MEASURABLE": [
+   "English span recognition over all English words (no reliable annotation)",
+   "CS-WER (no token-level language annotation)",
+   "EFP_1000 (lexicon, Vietnamese syllable checker and frozen normaliser missing)"
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+"""Dataset Preparation Pipeline v2 for nhatminh/code_switch_OM (stdlib + numpy/scipy/soundfile/sentencepiece)."""
+PIPELINE_VERSION = "prep-v2.0.0"
+NORMALIZATION_VERSION = "norm-v1"
+KEYWORD_ANNOTATION_VERSION = "kw-v1"
+SPLIT_VERSION = "split-v1"
+MANIFEST_SCHEMA_VERSION = "manifest-v1"

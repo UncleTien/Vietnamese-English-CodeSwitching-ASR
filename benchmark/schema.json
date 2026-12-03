@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vieteng-cs-bench.invalid/schema/v0.1/manifest.json",
+  "title": "VietEng-CS-Bench v0.1 manifest record",
+  "description": "One real utterance per JSONL record; synthetic_schema_example is documentation only. Token offsets are half-open indices after v0.1 normalization. Semantic checks are specified in design.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record_type", "sample_id", "audio_path", "audio_sha256", "duration_sec", "transcript", "english_spans", "domain", "tracks", "difficulty", "accent_type", "speaker_id", "source_dataset", "source_uri", "source_recording_id", "source_split", "dataset_revision", "split", "annotation_status", "license", "benchmark_version"],
+  "properties": {
+    "record_type": {"type": "string", "enum": ["benchmark_sample", "synthetic_schema_example"], "description": "Examples must never enter a real benchmark manifest."},
+    "sample_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,95}$", "description": "Stable unique ID; uniqueness checked across JSONL."},
+    "audio_path": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.)(?:[A-Za-z0-9._-]+/)*[A-Za-z0-9._-]+\\.(wav|flac)$", "description": "Relative path only; existence checked when audio is authorized."},
+    "audio_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$", "description": "SHA-256 of canonical PCM bytes; zero hash in examples is fictitious."},
+    "duration_sec": {"type": "number", "exclusiveMinimum": 0, "maximum": 120},
+    "transcript": {"type": "string", "minLength": 1, "description": "Human-checked verbatim orthographic transcript for real VERIFIED records."},
+    "english_spans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["start_token", "end_token", "text", "kind", "accent_type", "seen_status", "frequency_class"],
+        "properties": {
+          "start_token": {"type": "integer", "minimum": 0},
+          "end_token": {"type": "integer", "minimum": 1, "description": "Exclusive; must exceed start_token and stay within normalized transcript tokens."},
+          "text": {"type": "string", "minLength": 1, "description": "Verbatim surface phrase in transcript, checked against token interval after normalization."},
+          "kind": {"type": "string", "enum": ["word", "acronym", "multiword"]},
+          "accent_type": {"type": "string", "enum": ["vi_accented", "near_standard", "unverified"]},
+          "seen_status": {"type": "string", "enum": ["pending", "seen", "unseen"]},
+          "frequency_class": {"type": "string", "enum": ["pending", "rare", "frequent", "unseen"]}
+        }
+      }
+    },
+    "domain": {"type": "string", "enum": ["meeting_office", "technology", "business_marketing", "medical", "daily_conversation", "vietnamese_control"]},
+    "tracks": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "enum": ["A", "B", "C", "D"]}},
+    "difficulty": {"type": "array", "uniqueItems": true, "items": {"type": "string", "enum": ["rare", "unseen", "acronym", "multiword", "accented", "switch_boundary", "phonetic_confusable"]}},
+    "accent_type": {"type": "string", "enum": ["vi_accented", "near_standard", "mixed", "unverified", "not_applicable"]},
+    "speaker_id": {"type": ["string", "null"], "minLength": 1},
+    "source_dataset": {"type": "string", "minLength": 1},
+    "source_uri": {"type": "string", "format": "uri", "description": "Dataset/item URL or stable source pointer; no credentials."},
+    "source_recording_id": {"type": ["string", "null"], "minLength": 1, "description": "Original video/session/recording ID if known; null is an explicit limitation."},
+    "source_split": {"type": "string", "minLength": 1},
+    "dataset_revision": {"type": ["string", "null"], "minLength": 1},
+    "split": {"type": "string", "enum": ["train", "dev", "test"]},
+    "annotation_status": {"type": "string", "enum": ["DRAFT", "ANNOTATED", "VERIFIED", "SCHEMA_EXAMPLE"]},
+    "license": {"type": "string", "minLength": 1, "description": "Exact verified license string or UNKNOWN while draft; real VERIFIED samples cannot be UNKNOWN (semantic check)."},
+    "benchmark_version": {"const": "0.1"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"record_type": {"const": "synthetic_schema_example"}}, "required": ["record_type"]},
+      "then": {"properties": {"annotation_status": {"const": "SCHEMA_EXAMPLE"}, "audio_path": {"pattern": "^synthetic/"}, "source_dataset": {"const": "SYNTHETIC_SCHEMA_ONLY"}}},
+      "else": {"properties": {"annotation_status": {"enum": ["DRAFT", "ANNOTATED", "VERIFIED"]}, "source_dataset": {"not": {"const": "SYNTHETIC_SCHEMA_ONLY"}}}}
+    },
+    {
+      "if": {"properties": {"tracks": {"contains": {"const": "D"}}}, "required": ["tracks"]},
+      "then": {"properties": {"tracks": {"const": ["D"]}, "domain": {"const": "vietnamese_control"}, "english_spans": {"maxItems": 0}, "accent_type": {"const": "not_applicable"}}},
+      "else": {"properties": {"tracks": {"contains": {"const": "A"}}, "english_spans": {"minItems": 1}, "domain": {"not": {"const": "vietnamese_control"}}}}
+    }
+  ]
+}

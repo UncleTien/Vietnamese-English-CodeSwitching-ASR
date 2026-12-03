@@ -1,0 +1,21 @@
+{
+ "schema": "g5.protocol_amendment/1",
+ "id": "AM1",
+ "written_local": "2026-11-29 10:31:08",
+ "timing": "BEFORE any test decoding or any test metric (no hypothesis file exists)",
+ "defect": "FLEURS wav files are IEEE-float. soundfile.read(dtype='int16') on them returns all zeros. The first G5 build therefore hashed all-zero arrays (630 of 857 test clips 'sharing' an audio hash with dev was the symptom), and the G5 feature builder would have decoded FLEURS test as silence. The same int16 read is in the frozen G2/G3 stages for the FLEURS-dev-versus-train audio-hash check, which was therefore vacuous; G2-G4 features used float32 reads, so published FLEURS dev WER/CER values are unaffected (G5 preflight reproduced them token for token).",
+ "AM1-1_audio_read": "every evaluation clip is read as float32 (for PCM16 files this equals int16/32768 exactly); features are computed from that array",
+ "AM1-2_canonical_hash": "canonical PCM16 = clip(rint(float32*32768), -32768, 32767); used for the FLEURS exclusion rule against pool-A train, the dev-sharing sensitivity report, and the integrity assertion. A second report compares the exact decoded float arrays between FLEURS test and dev",
+ "AM1-3_gate": "feature building fails if any clip is all zeros",
+ "AM1-4_dev_recheck": "report the FLEURS dev versus pool-A train canonical-PCM16 overlap computed correctly (historical correction; historical result files are not edited)",
+ "unchanged": [
+  "membership",
+  "exclusion rules",
+  "models",
+  "metrics",
+  "statistics",
+  "criteria",
+  "evaluation order",
+  "internal_test data (PCM16 files, unaffected)"
+ ]
+}

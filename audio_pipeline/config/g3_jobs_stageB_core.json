@@ -1,0 +1,37 @@
+{
+ "stage": "B-core",
+ "jobs": [
+  {
+   "run_id": "g3b-A1-u-s0",
+   "method": "A1",
+   "lr": 0.0045,
+   "sampler": "uniform",
+   "epochs": 4,
+   "seed_index": 0
+  },
+  {
+   "run_id": "g3b-C-u-s0",
+   "method": "C",
+   "lr": 0.045,
+   "sampler": "uniform",
+   "epochs": 4,
+   "seed_index": 0
+  },
+  {
+   "run_id": "g3b-L-u-s0",
+   "method": "L",
+   "lr": 0.045,
+   "sampler": "uniform",
+   "epochs": 4,
+   "seed_index": 0
+  },
+  {
+   "run_id": "g3b-A3a-u-s0",
+   "method": "A3a",
+   "lr": 0.0045,
+   "sampler": "uniform",
+   "epochs": 4,
+   "seed_index": 0
+  }
+ ]
+}

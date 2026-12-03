@@ -1,0 +1,134 @@
+{
+  "pipeline_version": "prep-v2.0.0",
+  "dataset": {
+    "repo_id": "nhatminh/code_switch_OM",
+    "repo_type": "dataset",
+    "revision_full": "21beffb18c4974550a4bec66adb59c516cad1947",
+    "revision_prefix_audited": "21beffb1",
+    "source_split": "train",
+    "source_url": "https://huggingface.co/datasets/nhatminh/code_switch_OM",
+    "license_status": "LICENSE_UNRESOLVED",
+    "license_note": "No `license` key in dataset card (checked 2026-11-25 via Hub API: cardData has no license; no discussions; no LICENSE file). Audio is cut from YouTube videos."
+  },
+  "inputs": {
+    "snapshot_path": "research/dataset_v2/outputs/cache/code_switch_OM_metadata_snapshot.jsonl.gz",
+    "snapshot_sha256": "7a8e15d45d950d55d2b9ac846bfb3f97c2fe55c7ae29614619536cef9a7df0fe",
+    "snapshot_manifest_path": "research/dataset_v2/outputs/snapshot_manifest.json",
+    "tokenizer_dir": "research/dataset_v2/outputs/tokenizer_artifacts",
+    "tokenizer_bpe_model_sha256": "289dbb44527c13c419ae3a4d8ce6a349f01a97f8777e69934a77e3692d2f10db",
+    "tokenizer_tokens_txt_sha256": "f536d03c2e95ebd2930cf0abec88e823bd17d3c1933da7ae6a82db3b80605e15"
+  },
+  "expected": {
+    "records": 49729,
+    "hours_approx": 118.6,
+    "hours_tolerance": 0.1,
+    "source_splits": [
+      "train"
+    ],
+    "videos": 7873,
+    "channels_nonempty": 3072,
+    "tokenizer": {
+      "vocab_size": 2000,
+      "blank_id": 0,
+      "sos_eos_id": 1,
+      "unk_id": 2
+    }
+  },
+  "output_root": "audio_pipeline/outputs/prep_v2_run1",
+  "seed": 20261125,
+  "stages": {
+    "metadata_validate": {
+      "min_duration_sec": 0.0,
+      "max_duration_sec": 60.0,
+      "documented_range_sec": [
+        5.0,
+        15.0
+      ]
+    },
+    "normalize": {
+      "variant_reading_policy": "eligible_flagged",
+      "max_plain_integer_digits": 9,
+      "year_range": [
+        1900,
+        2099
+      ]
+    },
+    "keywords": {
+      "annotation_version": "kw-v1"
+    },
+    "quality": {
+      "overlap_min_seconds": 0.05,
+      "overlap_major_ratio": 0.5,
+      "fallback_label_sources": [
+        "youtube",
+        "gemini"
+      ],
+      "no_exclusion_for_label_source": true,
+      "no_channel_cap": true
+    },
+    "split": {
+      "ratios": {
+        "train": 0.8,
+        "validation": 0.1,
+        "internal_test": 0.1
+      },
+      "balance_on": "duration_sec",
+      "split_version": "split-v1"
+    },
+    "manifest": {
+      "schema_version": "manifest-v1",
+      "write_parquet_if_available": true
+    }
+  },
+  "audio": {
+    "target_sample_rate": 16000,
+    "target_channels": 1,
+    "target_subtype": "PCM_16",
+    "duration_tolerance_sec": 0.02,
+    "min_duration_sec": 0.5,
+    "silence_rms_dbfs_threshold": -60.0,
+    "silence_fraction_flag": 0.98,
+    "clipping_abs_threshold": 0.999,
+    "clipping_fraction_flag": 0.001,
+    "batch_size": 100,
+    "workers": 1,
+    "retry_limit": 5,
+    "backoff_base_sec": 2.0,
+    "backoff_max_sec": 120.0,
+    "min_free_gb": 5.0,
+    "full_materialization_enabled": false,
+    "dry_run": true,
+    "smoke_test": true,
+    "max_records": 30
+  },
+  "training_candidate_policies": {
+    "exp1_p2_v1": {
+      "version": "exp1-p2-v1",
+      "status": "APPROVED_FOR_EXPERIMENT_1 (user, 2026-11-25); text-level only - NOT training-ready until audio validation",
+      "base": "master_manifest (49,729 records, never modified)",
+      "include_if": {
+        "text_asr_eligibility": [
+          "ELIGIBLE"
+        ],
+        "normalization_confidence_category_not_in": [
+          "MEDIUM"
+        ]
+      },
+      "rationale": {
+        "NEEDS_REVIEW (3,443)": "kept out of training candidates (already the case for candidate manifests)",
+        "MEDIUM (485 inside ELIGIBLE)": "number readings with spoken-variant risk (mot/mot, tu/bon, lam/nam, linh/le, nghin/ngan, phay/cham)"
+      },
+      "expected_counts": {
+        "records": 45799,
+        "train": 36590,
+        "validation": 4592,
+        "internal_test": 4617
+      },
+      "invariants": [
+        "no record removed from the master manifest",
+        "split membership unchanged",
+        "no audio claim"
+      ]
+    }
+  }
+}

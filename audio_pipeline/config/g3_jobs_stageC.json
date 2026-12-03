@@ -1,0 +1,53 @@
+{
+ "stage": "C",
+ "jobs": [
+  {
+   "run_id": "g3c-C-u-s1",
+   "method": "C",
+   "lr": 0.045,
+   "sampler": "uniform",
+   "epochs": 4,
+   "seed_index": 1
+  },
+  {
+   "run_id": "g3c-L-u-s1",
+   "method": "L",
+   "lr": 0.045,
+   "sampler": "uniform",
+   "epochs": 4,
+   "seed_index": 1
+  },
+  {
+   "run_id": "g3c-C-u-s2",
+   "method": "C",
+   "lr": 0.045,
+   "sampler": "uniform",
+   "epochs": 4,
+   "seed_index": 2
+  },
+  {
+   "run_id": "g3c-L-u-s2",
+   "method": "L",
+   "lr": 0.045,
+   "sampler": "uniform",
+   "epochs": 4,
+   "seed_index": 2
+  },
+  {
+   "run_id": "g3c-C-kbs-s1",
+   "method": "C",
+   "lr": 0.045,
+   "sampler": "kbs",
+   "epochs": 4,
+   "seed_index": 1
+  },
+  {
+   "run_id": "g3c-C-kbs-s2",
+   "method": "C",
+   "lr": 0.045,
+   "sampler": "kbs",
+   "epochs": 4,
+   "seed_index": 2
+  }
+ ]
+}

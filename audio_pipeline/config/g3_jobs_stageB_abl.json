@@ -1,0 +1,29 @@
+{
+ "stage": "B-ablation",
+ "jobs": [
+  {
+   "run_id": "g3b-A1-kbs-s0",
+   "method": "A1",
+   "lr": 0.0045,
+   "sampler": "kbs",
+   "epochs": 4,
+   "seed_index": 0
+  },
+  {
+   "run_id": "g3b-C-kbs-s0",
+   "method": "C",
+   "lr": 0.045,
+   "sampler": "kbs",
+   "epochs": 4,
+   "seed_index": 0
+  },
+  {
+   "run_id": "g3b-A1sup-lrp00045-u-s0",
+   "method": "A1",
+   "lr": 0.00045,
+   "sampler": "uniform",
+   "epochs": 4,
+   "seed_index": 0
+  }
+ ]
+}

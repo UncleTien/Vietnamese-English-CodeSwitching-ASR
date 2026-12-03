@@ -1,0 +1,156 @@
+{
+ "schema": "g3.protocol/1",
+ "status": "FROZEN_BEFORE_ANY_G3_TRAINING (2026-11-28). Never edit after results; technical changes go to a separate amendment file with the reason.",
+ "authorization": "research/training_feasibility/authorization/g3_authorization_2026-11-28.md",
+ "data": {
+  "dataset": "Private Pool A audio release v1 (membership frozen)",
+  "train": 12597,
+  "validation": 1436,
+  "vietnamese": "FLEURS vi_vn dev (pinned; 361)",
+  "internal_test": "NOT ACCESSED",
+  "benchmark": "NOT USED"
+ },
+ "model": "Gipformer 1.5 68M RNN-T dd9227dc (use_ctc=False for training; CTC head dropped as in the recipe)",
+ "methods": {
+  "A1": "full fine-tuning (all RNN-T parameters)",
+  "A3a": "decoder + joiner + simple_am_proj + simple_lm_proj",
+  "L": "LoRA r=8, zero-B init, 288 encoder linears (2,067,456)",
+  "C": "CSSVD tail rotation p=0.4, full reconstruction, same 288 linears (2,231,986); single adaptation, no averaging"
+ },
+ "optimizer": {
+  "name": "icefall ScaledAdam(clipping_scale=2.0) + Eden(lr_batches=100000, lr_epochs=100, warmup_batches=500, warmup_start=0.5), recipe finetune.py behaviour",
+  "loss": "pruned RNN-T prune_range=5, am_scale=0, lm_scale=0.25, simple_loss_scale 0.5, warm_step=2000 (restarts at 0 as in finetune.py)",
+  "batch_count": "finetune.py get_adjusted_batch_count: step*max_duration/600 + 100000",
+  "precision": "fp16 autocast + GradScaler(init_scale=1.0) with the recipe growth rule",
+  "augmentation": "recipe SpecAugment (time_warp 80, 10 frame masks <=100, 2 feature masks <=27); no MUSAN, no speed perturbation (no licensed noise data)"
+ },
+ "batching": {
+  "max_padded_frames": 30000,
+  "max_duration_s_for_batch_count": 300,
+  "order": "seeded shuffle, buckets of 1000 sorted by length, cut by frame budget, shuffle batches; identical batch list and augmentation RNG for all arms of the same seed and sampler"
+ },
+ "seeds": {
+  "base": 20261128,
+  "stage_A_and_B": "seed index 0",
+  "stage_C": "seed indices 1 and 2"
+ },
+ "stage_A_screening": {
+  "epochs": 1,
+  "lr_candidates": {
+   "A1": [
+    0.0045,
+    0.00045
+   ],
+   "A3a": [
+    0.0045,
+    0.00045
+   ],
+   "L": [
+    0.0045,
+    0.045
+   ],
+   "C": [
+    0.0045,
+    0.045
+   ]
+  },
+  "results_label": "PRELIMINARY (development; used for LR selection)"
+ },
+ "lr_selection_rule": "per method: among candidates whose final validation WER <= A0 WER + 0.5 points choose the highest strict metadata keyword recall (tie: lower WER); if none qualifies choose the lowest validation WER. FLEURS, internal_test and benchmarks are never used for selection.",
+ "stage_B": {
+  "epochs": 4,
+  "runs": [
+   "A1 uniform",
+   "L uniform",
+   "C uniform",
+   "A3a uniform",
+   "C keyword-balanced",
+   "A1 keyword-balanced"
+  ],
+  "retrained_from_pretrained": true,
+  "lr": "the stage-A selection; KBS arms reuse the uniform-selected LR",
+  "results_label": "DEVELOPMENT"
+ },
+ "stage_C": {
+  "if_budget_and_time": true,
+  "finalists": "C (proposed method) and the best uniform control among A1/L/A3a by strict keyword recall among those meeting T2 in stage B (if none meets T2: best by strict keyword recall)",
+  "seeds": [
+   1,
+   2
+  ]
+ },
+ "checkpoint_selection": "fixed number of epochs; the LAST checkpoint is the result. Per-epoch validation numbers are curves only, never used to choose an epoch.",
+ "evaluation": {
+  "decoding": "greedy_search_batch (unmodified icefall), fp32, G2 batch composition",
+  "final_numbers_from": "the checkpoint RELOADED from disk into a freshly built model (adapters merged)",
+  "bootstrap": "paired, 2000 resamples, seed 0, by channel (FLEURS: by sentence id)"
+ },
+ "keyword_balanced_sampling": {
+  "source": "TRAIN ONLY",
+  "f_w": "number of train utterances with a strict occurrence of w",
+  "f_ref": "median of f_w over all (utterance, strict keyword) pairs",
+  "weight": "w_u = clip(max over strict keywords of sqrt(f_ref/f_w), 1, 3); utterances without a strict keyword: 1",
+  "near_duplicate_control": "w_u = 1 + (w_u - 1)/size of the train near-duplicate cluster of u",
+  "channel_control": "if a channel's weighted audio share exceeds 1.5 x its uniform share, its excess (w_u - 1) is scaled down",
+  "sampling": "systematic sampling with replacement proportional to w_u, per epoch; same number of optimizer steps as the uniform epoch with the same seed",
+  "reporting": "realised audio seconds, unique utterances, repeat counts, keyword exposure by frequency band"
+ },
+ "smoke_gate_G3_0": {
+  "max_gpu_hours": 0.5,
+  "tolerances": {
+   "A0_validation_wer_vs_G2_points": 0.1,
+   "step0_loss_rel": 0.0001,
+   "step0_greedy_hypotheses_identical_batches": 2,
+   "reload_loss_rel": 1e-05
+  },
+  "per_method_checks": [
+   "real batches load",
+   "step-0 loss and hypotheses equal the stock model",
+   "finite loss and gradients under AMP",
+   "trainable tensors change",
+   "frozen tensors and buffers bit-identical",
+   "checkpoint save/load reproduces hypotheses",
+   "peak memory and seconds/step"
+  ],
+  "on_failure": "that method is excluded; others continue"
+ },
+ "success_criteria": {
+  "T1": "strict metadata keyword recall >= A0 + 5.0 points AND paired 95% CI of the difference excludes 0",
+  "T2": "FLEURS vi WER - A0 FLEURS WER <= 0.5 points (paired CI reported)",
+  "T3": "reference-relative keyword false-positive rate (train strict vocabulary; sum over keyword types of max(0, hyp count - ref count), whole-token strict match, prep_v2 normalisation, divided by reference tokens) increases by <= 0.5 points vs A0. NOTE: this margin is lax relative to the A0 value; the share of false positives among vocabulary matches in the hypotheses is reported as a secondary view",
+  "T3_A0_baseline": {
+   "utterances": 1436,
+   "ref_words": 44417,
+   "wer": 13.87081522840354,
+   "cer": 10.394684661842815,
+   "kw_strict_hits": 304,
+   "kw_strict_den": 1419,
+   "kw_strict_recall": 21.42353770260747,
+   "kw_norm_hits": 316,
+   "kw_norm_den": 1422,
+   "kw_norm_recall": 22.22222222222222,
+   "kfp_count": 86,
+   "kfp_rate_pct_of_ref_tokens": 0.19361956007834838,
+   "vocab_matches_in_hyp": 566,
+   "kfp_share_of_vocab_matches_pct": 15.19434628975265,
+   "train_vocabulary_types": 1922
+  },
+  "T4": "sign of the T1 improvement holds across 3 seeds; otherwise label SINGLE_SEED",
+  "T5": "CSSVD is called better only if it beats both Full FT and LoRA on strict keyword recall without violating T2; efficiency (parameters, memory, time) reported regardless"
+ },
+ "budget": {
+  "gpu_hours_cap": 15,
+  "counting": "GPU device-hours = session wall time x GPUs allocated to our jobs (stricter than Kaggle quota hours); both reported",
+  "allocation_estimate_device_h": {
+   "smoke": 0.3,
+   "stage_A": 1.5,
+   "stage_B": 3.5,
+   "stage_C": 2.0
+  }
+ },
+ "stop_conditions": [
+  "non-finite loss on 10 consecutive steps or AMP grad scale < 1e-5 -> that run FAILED, others continue",
+  "in-stage deadline: a job is not started if its estimate does not fit; a running job stops after the current epoch and is labelled PARTIAL",
+  "device-hours would exceed 15 -> stop and ask"
+ ]
+}

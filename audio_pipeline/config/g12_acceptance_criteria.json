@@ -1,0 +1,25 @@
+{
+ "schema": "g12.acceptance_criteria/1",
+ "status": "FROZEN_BEFORE_ANY_EXECUTION (pre-registered 2026-11-25; never edit after seeing results - amendments only as separate PROPOSED files)",
+ "modes": {"SYNTHETIC_PREFLIGHT": "default; synthetic data only", "REAL_AUDIO_PILOT": "blocked unless rights gate + prerequisites; never entered from SYNTHETIC_PREFLIGHT"},
+ "environment_pins": {"torch": "2.8.0+cu128", "lhotse": "1.33.0", "kaldifeat": "1.25.5.dev20250807+cuda12.8.torch2.8.0", "sentencepiece": "0.2.1",
+                      "icefall_commit": "f8c8578c9dbfa1183cc949b89b5d21bd33aa2ce1"},
+ "icefall_source_sha256_at_pinned_commit": {
+   "egs/librispeech/ASR/tdnn_lstm_ctc/asr_datamodule.py": "a7dd8e1fc26413d2f0097931fa3ccc77e514068d2761ce2b5140d65bf8c1c036",
+   "egs/librispeech/ASR/zipformer/subsampling.py": "e04de281f136560e2d44b5f7df174d0364b5feb2c22608173b60de02630c2a66",
+   "egs/librispeech/ASR/zipformer/model.py": "1e516fec1ad65220470a7db69bf3d16e4736a0b9943ef8f5ad75bb962d7a3296",
+   "egs/librispeech/ASR/zipformer/train.py": "1f1a7099182a2bf970a4d7aca45b0eef9f10cd3dcf66262bbb11247da53e6068",
+   "egs/librispeech/ASR/zipformer/zipformer.py": "4d5365ed19dee07f5a51fcaaa26e18310f7fafbdf2a391e24a7cc01d1b2e8cfe"},
+ "expected_fbank_config": {"sampling_rate": 16000, "frame_length": 0.025, "frame_shift": 0.01, "round_to_power_of_two": true, "remove_dc_offset": true, "preemph_coeff": 0.97,
+                           "window_type": "povey", "dither": 0.0, "snip_edges": false, "raw_energy": true, "use_energy": false, "use_fft_mag": false, "low_freq": 20.0,
+                           "high_freq": -400.0, "num_filters": 80, "norm_filters": false, "torchaudio_compatible_mel_scale": true},
+ "feature_comparison": {
+   "waveform_lengths_samples": [399, 400, 401, 559, 560, 1600, 16000, 16001, 16079, 16080, 48000, 80000, 80159],
+   "HARD": ["frame count lhotse Fbank == lhotse.utils.compute_num_frames == (n+80)//160 for every length", "frame count kaldifeat == lhotse for every length", "feature dim == 80", "repeated extraction is bit-identical (deterministic, dither 0)", "OnTheFlyFeatures pad value == log(1e-10) within 1e-6 where padded"],
+   "INFORMATIONAL_PROPOSED_NOT_APPROVED": {"mean_abs_diff_le": 0.05, "p99_abs_diff_le": 0.5, "note": "numeric equivalence of kaldifeat vs lhotse is reported, not gated; thresholds are proposals for the user"}},
+ "lhotse_integration_HARD": ["RecordingSet/SupervisionSet/CutSet built from FLAC shard files with native lhotse", "cut durations == sample_count/16000 within 1e-4 s", "supervision start/duration align with the cut", "load_audio equals decoded FLAC PCM (lossless) within 1/32768", "DynamicBucketingSampler batches never exceed max_duration", "train and validation sampler outputs share no cut id", "sampler state_dict restore reproduces the remaining batches OR the difference is reported as FAIL", "batch inputs shape (B,T,80) and supervisions.num_frames == feature lengths", "tokenisation via the pinned bpe.model gives k2.RaggedTensor with no <unk>"],
+ "storage_HARD": ["interrupted build resumes without rewriting verified shards", "corrupt / truncated / missing-sidecar shard is detected and rebuilt", "temporary files are cleaned", "bounded cache never exceeds its bound under concurrent readers", "storage budget refuses to certify while any component is UNMEASURED"],
+ "recipe_HARD": ["pinned icefall source hashes match", "Conv2dSubsampling runtime output length == (T-7)//2 for the tested T", "static text of zipformer.py contains lengths = (x_lens + 1) // 2"],
+ "integrity_HARD": ["every stage report carries the run exec_id", "no stale report", "no credentials, no real audio, no model weights in the ZIP", "rights gate closed in SYNTHETIC_PREFLIGHT"],
+ "synthetic_measurements_note": "FLAC ratio, timings and disk numbers from synthetic data are NOT real-data measurements and may not be used to size shards or cache"
+}

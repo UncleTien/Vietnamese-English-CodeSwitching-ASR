@@ -1,0 +1,13 @@
+{
+ "schema": "g13.acceptance_criteria_amendment/1",
+ "status": "PROPOSED - NOT ACTIVE (separate file; the frozen g13_acceptance_criteria.json is unchanged and remains the only active criteria set; activating this needs the user)",
+ "amends": "audio_pipeline/config/g13_acceptance_criteria.json (sha256 e456e6042a13a8e5...)",
+ "clarifications_that_STRENGTHEN_or_CLARIFY_never_weaken": {
+   "internal_test_fetched": "'no internal_test sample selected or fetched' is read at ROW-GROUP granularity: a row group containing ANY internal_test row (eligible or not) is never requested, because requesting it transfers those rows' audio bytes. Composition comes from the live ids; the reader re-checks before any audio request.",
+   "pilot_target": "3,600 s is a TARGET, not a mandatory minimum; shortfall is reported; no bound is raised to reach it.",
+   "bounds": "evidence bounds must be <= the approved provisional ones (512 MiB download, 64 MiB per row group, overshoot 3.0, channel share 0.05).",
+   "accounting": "planned audio chunk bytes, actual audio bytes received, metadata bytes received and repeated-read bytes are reported separately; all are application-layer bytes, not total network traffic.",
+   "keywords": "`target_words` are anchors; they are NOT the set of English spans in the audio. The absence of multi-word `target_words` does not imply the absence of multi-word English phrases. No multi-word coverage is required or claimed.",
+   "membership_isolation": "isolation is evaluated against the FULL internal_test split (4,983 rows), not only the 4,617 policy-eligible rows."},
+ "unchanged": ["all mandatory integrity gates", "measurements are not gates", "no quality threshold is approved", "nothing is excluded by QA"]
+}

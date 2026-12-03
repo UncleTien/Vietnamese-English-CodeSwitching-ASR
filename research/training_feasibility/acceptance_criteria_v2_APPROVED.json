@@ -1,0 +1,1383 @@
+{
+  "version": "cp33-criteria-v2-APPROVED",
+  "tolerances_version": "cp33-tol-v1",
+  "status_semantics": {
+    "PASS": "every required AND optional check passes",
+    "PARTIAL": "every required check passes but an optional check fails or its stage was not executed/blocked",
+    "FAIL": "a required check fails (or the evidence is invalid)",
+    "BLOCKED": "stage record says BLOCKED (e.g. CUDA/2 GPUs unavailable) or the ledger shows a failed prerequisite",
+    "NOT_EXECUTED": "no stage report in the archive"
+  },
+  "rules": [
+    "criteria fixed before execution; never relaxed after seeing results",
+    "synthetic loss decrease is never evidence of ASR quality",
+    "a failing experimental component (CSSVD/LoRA/...) does not invalidate independent components (CORE)",
+    "self-reported notebook statuses are not evidence; the checker re-evaluates raw fields",
+    "LOCAL_TEST_ONLY fixtures are never accepted as runtime evidence"
+  ],
+  "components": {
+    "CP3.3-CORE": {
+      "description": "Stock training runtime on synthetic tensors: env reuse/identity, backward, ScaledAdam+Eden, fp32 + fp16/GradScaler, scopes A1/A3a/A3b, checkpoint round-trip, storage audit.",
+      "requires_files": [
+        "env_venv.json",
+        "checkpoint_inventory.json",
+        "icefall_info.json",
+        "stage_stock.json",
+        "storage_audit_before_install.json",
+        "storage_audit_after_install.json",
+        "storage_cleanup_report.json"
+      ],
+      "checks": [
+        {
+          "id": "CORE-01",
+          "desc": "torch 2.8.0+cu128 in the pinned venv",
+          "file": "env_venv.json",
+          "path": [
+            "torch_detail",
+            "version"
+          ],
+          "op": "eq",
+          "value": "2.8.0+cu128",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-02",
+          "desc": "2 CUDA devices",
+          "file": "env_venv.json",
+          "path": [
+            "torch_detail",
+            "device_count"
+          ],
+          "op": "eq",
+          "value": 2,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-03",
+          "desc": "NCCL available",
+          "file": "env_venv.json",
+          "path": [
+            "torch_detail",
+            "nccl_available"
+          ],
+          "op": "truthy",
+          "value": null,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-04",
+          "desc": "k2 imports",
+          "file": "env_venv.json",
+          "path": [
+            "packages",
+            "k2",
+            "ok"
+          ],
+          "op": "truthy",
+          "value": null,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-05",
+          "desc": "kaldifeat wheel build identifier == CP3.1",
+          "file": "env_venv.json",
+          "path": [
+            "packages",
+            "kaldifeat",
+            "version"
+          ],
+          "op": "eq",
+          "value": "1.25.5.dev20250807+cuda12.8.torch2.8.0",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-06",
+          "desc": "lhotse 1.33.0",
+          "file": "env_venv.json",
+          "path": [
+            "packages",
+            "lhotse",
+            "version"
+          ],
+          "op": "eq",
+          "value": "1.33.0",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-07",
+          "desc": "sentencepiece 0.2.1",
+          "file": "env_venv.json",
+          "path": [
+            "packages",
+            "sentencepiece",
+            "version"
+          ],
+          "op": "eq",
+          "value": "0.2.1",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-08",
+          "desc": "model.pt SHA-256 == accepted CP3.2 value",
+          "file": "checkpoint_inventory.json",
+          "path": [
+            "artifacts",
+            "model.pt",
+            "sha256_computed"
+          ],
+          "op": "eq",
+          "value": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-09",
+          "desc": "pinned revision, no drift",
+          "file": "checkpoint_inventory.json",
+          "path": [
+            "live_hub_metadata",
+            "revision_drift"
+          ],
+          "op": "falsy",
+          "value": null,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-10",
+          "desc": "icefall HEAD == pinned base commit",
+          "file": "icefall_info.json",
+          "path": [
+            "head"
+          ],
+          "op": "eq",
+          "value": "f8c8578c9dbfa1183cc949b89b5d21bd33aa2ce1",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-11",
+          "desc": "icefall tracked tree clean at end of run",
+          "file": "icefall_info.json",
+          "path": [
+            "tracked_files_modified_at_end_of_run"
+          ],
+          "op": "eq",
+          "value": "",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-12",
+          "desc": "A1 fp32 arm",
+          "file": "stage_stock.json",
+          "path": [
+            "A1_fp32",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-13",
+          "desc": "A1 fp16 autocast + GradScaler arm",
+          "file": "stage_stock.json",
+          "path": [
+            "A1_fp16_gradscaler",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-14",
+          "desc": "A3a fp32 arm",
+          "file": "stage_stock.json",
+          "path": [
+            "A3a_fp32",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-15",
+          "desc": "A3b fp32 arm",
+          "file": "stage_stock.json",
+          "path": [
+            "A3b_fp32",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-16",
+          "desc": "A1 trainable params == 68,625,511",
+          "file": "stage_stock.json",
+          "path": [
+            "A1_fp32",
+            "trainable_params"
+          ],
+          "op": "eq",
+          "value": 68625511,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-17",
+          "desc": "A3a trainable params == 4,631,408",
+          "file": "stage_stock.json",
+          "path": [
+            "A3a_fp32",
+            "trainable_params"
+          ],
+          "op": "eq",
+          "value": 4631408,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-18",
+          "desc": "A3b trainable params == 62,129,488",
+          "file": "stage_stock.json",
+          "path": [
+            "A3b_fp32",
+            "trainable_params"
+          ],
+          "op": "eq",
+          "value": 62129488,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-19",
+          "desc": "A1: the tensors WITHOUT gradient are exactly the 16 structurally unused layer-level bypass_scale tensors (exact name list), at batch_count=1e6",
+          "file": "stage_stock.json",
+          "path": [
+            "A1_fp32",
+            "grads_first_step",
+            "missing_grad_first20"
+          ],
+          "op": "eq",
+          "value": [
+            "encoder.encoders.0.layers.0.bypass_scale",
+            "encoder.encoders.0.layers.1.bypass_scale",
+            "encoder.encoders.1.encoder.layers.0.bypass_scale",
+            "encoder.encoders.1.encoder.layers.1.bypass_scale",
+            "encoder.encoders.2.encoder.layers.0.bypass_scale",
+            "encoder.encoders.2.encoder.layers.1.bypass_scale",
+            "encoder.encoders.2.encoder.layers.2.bypass_scale",
+            "encoder.encoders.3.encoder.layers.0.bypass_scale",
+            "encoder.encoders.3.encoder.layers.1.bypass_scale",
+            "encoder.encoders.3.encoder.layers.2.bypass_scale",
+            "encoder.encoders.3.encoder.layers.3.bypass_scale",
+            "encoder.encoders.4.encoder.layers.0.bypass_scale",
+            "encoder.encoders.4.encoder.layers.1.bypass_scale",
+            "encoder.encoders.4.encoder.layers.2.bypass_scale",
+            "encoder.encoders.5.encoder.layers.0.bypass_scale",
+            "encoder.encoders.5.encoder.layers.1.bypass_scale"
+          ],
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-20",
+          "desc": "A1: no non-finite gradient",
+          "file": "stage_stock.json",
+          "path": [
+            "A1_fp32",
+            "grads_first_step",
+            "tensors_nonfinite_grad"
+          ],
+          "op": "eq",
+          "value": 0,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-21",
+          "desc": "A1: the tensors NOT updated are exactly the same 16 tensors; every other trainable tensor was updated",
+          "file": "stage_stock.json",
+          "path": [
+            "A1_fp32",
+            "update_report",
+            "not_updated_names_first20"
+          ],
+          "op": "eq",
+          "value": [
+            "encoder.encoders.0.layers.0.bypass_scale",
+            "encoder.encoders.0.layers.1.bypass_scale",
+            "encoder.encoders.1.encoder.layers.0.bypass_scale",
+            "encoder.encoders.1.encoder.layers.1.bypass_scale",
+            "encoder.encoders.2.encoder.layers.0.bypass_scale",
+            "encoder.encoders.2.encoder.layers.1.bypass_scale",
+            "encoder.encoders.2.encoder.layers.2.bypass_scale",
+            "encoder.encoders.3.encoder.layers.0.bypass_scale",
+            "encoder.encoders.3.encoder.layers.1.bypass_scale",
+            "encoder.encoders.3.encoder.layers.2.bypass_scale",
+            "encoder.encoders.3.encoder.layers.3.bypass_scale",
+            "encoder.encoders.4.encoder.layers.0.bypass_scale",
+            "encoder.encoders.4.encoder.layers.1.bypass_scale",
+            "encoder.encoders.4.encoder.layers.2.bypass_scale",
+            "encoder.encoders.5.encoder.layers.0.bypass_scale",
+            "encoder.encoders.5.encoder.layers.1.bypass_scale"
+          ],
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-22",
+          "desc": "A3a: frozen tensors bit-identical",
+          "file": "stage_stock.json",
+          "path": [
+            "A3a_fp32",
+            "update_report",
+            "frozen_tensors_changed"
+          ],
+          "op": "eq",
+          "value": 0,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-23",
+          "desc": "A3b: frozen tensors bit-identical",
+          "file": "stage_stock.json",
+          "path": [
+            "A3b_fp32",
+            "update_report",
+            "frozen_tensors_changed"
+          ],
+          "op": "eq",
+          "value": 0,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-24",
+          "desc": "A1 checkpoint/optimizer/scheduler round-trip bit-identical",
+          "file": "stage_stock.json",
+          "path": [
+            "A1_fp32",
+            "checkpoint_roundtrip",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-25",
+          "desc": "GradScaler actually changed parameters (not just step() returning)",
+          "file": "stage_stock.json",
+          "path": [
+            "A1_fp16_gradscaler",
+            "gradscaler_real_update"
+          ],
+          "op": "truthy",
+          "value": null,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-26",
+          "desc": "A3a fp16 + GradScaler arm",
+          "file": "stage_stock.json",
+          "path": [
+            "A3a_fp16_gradscaler",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "optional",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-27",
+          "desc": "storage cleanup report lists actions",
+          "file": "storage_cleanup_report.json",
+          "path": [
+            "actions"
+          ],
+          "op": "len_ge",
+          "value": 1,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-28",
+          "desc": "free disk after install >= 3 GB (headroom gate)",
+          "file": "storage_audit_after_install.json",
+          "path": [
+            "filesystems",
+            "/kaggle/working",
+            "free_gb"
+          ],
+          "op": "ge",
+          "value": 3.0,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-29",
+          "desc": "A1: count of missing-gradient tensors == 16 (list in CORE-19 is not truncated: 16 < 20)",
+          "file": "stage_stock.json",
+          "path": [
+            "A1_fp32",
+            "grads_first_step",
+            "tensors_missing_grad"
+          ],
+          "op": "eq",
+          "value": 16,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-30",
+          "desc": "A3b: tensors without gradient are exactly the 12 structurally unused tensors of stacks 2-5",
+          "file": "stage_stock.json",
+          "path": [
+            "A3b_fp32",
+            "grads_first_step",
+            "missing_grad_first20"
+          ],
+          "op": "eq",
+          "value": [
+            "encoder.encoders.2.encoder.layers.0.bypass_scale",
+            "encoder.encoders.2.encoder.layers.1.bypass_scale",
+            "encoder.encoders.2.encoder.layers.2.bypass_scale",
+            "encoder.encoders.3.encoder.layers.0.bypass_scale",
+            "encoder.encoders.3.encoder.layers.1.bypass_scale",
+            "encoder.encoders.3.encoder.layers.2.bypass_scale",
+            "encoder.encoders.3.encoder.layers.3.bypass_scale",
+            "encoder.encoders.4.encoder.layers.0.bypass_scale",
+            "encoder.encoders.4.encoder.layers.1.bypass_scale",
+            "encoder.encoders.4.encoder.layers.2.bypass_scale",
+            "encoder.encoders.5.encoder.layers.0.bypass_scale",
+            "encoder.encoders.5.encoder.layers.1.bypass_scale"
+          ],
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-31",
+          "desc": "A3a: no tensor without gradient (v1 semantics kept)",
+          "file": "stage_stock.json",
+          "path": [
+            "A3a_fp32",
+            "grads_first_step",
+            "tensors_missing_grad"
+          ],
+          "op": "eq",
+          "value": 0,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-32",
+          "desc": "A1 fp16 + GradScaler: missing-gradient set is exactly the same 16 tensors",
+          "file": "stage_stock.json",
+          "path": [
+            "A1_fp16_gradscaler",
+            "grads_first_step",
+            "missing_grad_first20"
+          ],
+          "op": "eq",
+          "value": [
+            "encoder.encoders.0.layers.0.bypass_scale",
+            "encoder.encoders.0.layers.1.bypass_scale",
+            "encoder.encoders.1.encoder.layers.0.bypass_scale",
+            "encoder.encoders.1.encoder.layers.1.bypass_scale",
+            "encoder.encoders.2.encoder.layers.0.bypass_scale",
+            "encoder.encoders.2.encoder.layers.1.bypass_scale",
+            "encoder.encoders.2.encoder.layers.2.bypass_scale",
+            "encoder.encoders.3.encoder.layers.0.bypass_scale",
+            "encoder.encoders.3.encoder.layers.1.bypass_scale",
+            "encoder.encoders.3.encoder.layers.2.bypass_scale",
+            "encoder.encoders.3.encoder.layers.3.bypass_scale",
+            "encoder.encoders.4.encoder.layers.0.bypass_scale",
+            "encoder.encoders.4.encoder.layers.1.bypass_scale",
+            "encoder.encoders.4.encoder.layers.2.bypass_scale",
+            "encoder.encoders.5.encoder.layers.0.bypass_scale",
+            "encoder.encoders.5.encoder.layers.1.bypass_scale"
+          ],
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-34",
+          "desc": "A3b: not-updated set is exactly the 12 tensors",
+          "file": "stage_stock.json",
+          "path": [
+            "A3b_fp32",
+            "update_report",
+            "not_updated_names_first20"
+          ],
+          "op": "eq",
+          "value": [
+            "encoder.encoders.2.encoder.layers.0.bypass_scale",
+            "encoder.encoders.2.encoder.layers.1.bypass_scale",
+            "encoder.encoders.2.encoder.layers.2.bypass_scale",
+            "encoder.encoders.3.encoder.layers.0.bypass_scale",
+            "encoder.encoders.3.encoder.layers.1.bypass_scale",
+            "encoder.encoders.3.encoder.layers.2.bypass_scale",
+            "encoder.encoders.3.encoder.layers.3.bypass_scale",
+            "encoder.encoders.4.encoder.layers.0.bypass_scale",
+            "encoder.encoders.4.encoder.layers.1.bypass_scale",
+            "encoder.encoders.4.encoder.layers.2.bypass_scale",
+            "encoder.encoders.5.encoder.layers.0.bypass_scale",
+            "encoder.encoders.5.encoder.layers.1.bypass_scale"
+          ],
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "CORE-35",
+          "desc": "A1 fp16: not-updated set is exactly the same 16 tensors",
+          "file": "stage_stock.json",
+          "path": [
+            "A1_fp16_gradscaler",
+            "update_report",
+            "not_updated_names_first20"
+          ],
+          "op": "eq",
+          "value": [
+            "encoder.encoders.0.layers.0.bypass_scale",
+            "encoder.encoders.0.layers.1.bypass_scale",
+            "encoder.encoders.1.encoder.layers.0.bypass_scale",
+            "encoder.encoders.1.encoder.layers.1.bypass_scale",
+            "encoder.encoders.2.encoder.layers.0.bypass_scale",
+            "encoder.encoders.2.encoder.layers.1.bypass_scale",
+            "encoder.encoders.2.encoder.layers.2.bypass_scale",
+            "encoder.encoders.3.encoder.layers.0.bypass_scale",
+            "encoder.encoders.3.encoder.layers.1.bypass_scale",
+            "encoder.encoders.3.encoder.layers.2.bypass_scale",
+            "encoder.encoders.3.encoder.layers.3.bypass_scale",
+            "encoder.encoders.4.encoder.layers.0.bypass_scale",
+            "encoder.encoders.4.encoder.layers.1.bypass_scale",
+            "encoder.encoders.4.encoder.layers.2.bypass_scale",
+            "encoder.encoders.5.encoder.layers.0.bypass_scale",
+            "encoder.encoders.5.encoder.layers.1.bypass_scale"
+          ],
+          "level": "required",
+          "if_missing": "FAIL"
+        }
+      ]
+    },
+    "CP3.3-WEIGHTED": {
+      "description": "N1a per-utterance weighted RNN-T overlay (reduction='none'): shape, sum equivalence, w==1 loss+gradient equivalence, non-uniform weights, invalid weights, DDP gradient equivalence.",
+      "requires_files": [
+        "stage_weighted.json"
+      ],
+      "checks": [
+        {
+          "id": "W-01",
+          "desc": "shape (B,) and sum-reduction equivalence",
+          "file": "stage_weighted.json",
+          "path": [
+            "shape_and_sum_reduction_equivalence",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "W-02",
+          "desc": "w==1 loss and gradient equivalence to stock",
+          "file": "stage_weighted.json",
+          "path": [
+            "w_equal_1_loss_and_gradient_equivalence",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "W-03",
+          "desc": "non-uniform weights (incl. zero) match per-utterance reference gradient",
+          "file": "stage_weighted.json",
+          "path": [
+            "nonuniform_weights_gradient_vs_per_utterance_reference",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "W-04",
+          "desc": "invalid weights rejected",
+          "file": "stage_weighted.json",
+          "path": [
+            "invalid_weight_handling",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "W-05",
+          "desc": "w==1 gradient rel err below the pre-registered tolerance",
+          "file": "stage_weighted.json",
+          "path": [
+            "w_equal_1_loss_and_gradient_equivalence",
+            "grad_rel_err"
+          ],
+          "op": "lt",
+          "value": 1e-05,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "W-06",
+          "desc": "dynamic batch size (informational tolerance)",
+          "file": "stage_weighted.json",
+          "path": [
+            "dynamic_batch_size",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "optional",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "W-07",
+          "desc": "fp16 autocast backward finite",
+          "file": "stage_weighted.json",
+          "path": [
+            "fp16_autocast_backward",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "optional",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "W-08",
+          "desc": "DDP gradient == single-process reference/R, uneven local batches, global normalisation",
+          "file": "stage_ddp.json",
+          "path": [
+            "ranks",
+            0,
+            "grad_sync",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "optional",
+          "if_missing": "PARTIAL"
+        }
+      ]
+    },
+    "CP3.3-LORA": {
+      "description": "LoRA control: exact budgets, identity init (zero-B and non-zero), frozen integrity, grads, adapter-only serialization, merge, post-merge strict load on nn.Linear and ActivationDropoutAndLinear.",
+      "requires_files": [
+        "stage_lora.json"
+      ],
+      "checks": [
+        {
+          "id": "L-01",
+          "desc": "budgets + 288-target inventory (80 ActDrop) match derived numbers",
+          "file": "stage_lora.json",
+          "path": [
+            "exact_budgets_and_target_inventory",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "L-02",
+          "desc": "LoRA r=8 over all targets == 2,067,456",
+          "file": "stage_lora.json",
+          "path": [
+            "exact_budgets_and_target_inventory",
+            "sets",
+            "T-all",
+            "lora_r8"
+          ],
+          "op": "eq",
+          "value": 2067456,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "L-03",
+          "desc": "module-level real nn.Linear + real ActivationDropoutAndLinear, both inits",
+          "file": "stage_lora.json",
+          "path": [
+            "module_level_real_modules",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "L-04",
+          "desc": "model-level T-all (identity, frozen, grads, adapter-only I/O, merge, strict load)",
+          "file": "stage_lora.json",
+          "path": [
+            "model_level_T_all_r8",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        }
+      ]
+    },
+    "CP3.3-SPECTRAL": {
+      "description": "Singular-value spectra of the 288 encoder linear weights (diagnostic only).",
+      "requires_files": [
+        "stage_spectral.json",
+        "spectral_per_matrix.csv",
+        "spectral_singular_values.json",
+        "spectral_group_summary.csv"
+      ],
+      "checks": [
+        {
+          "id": "S-01",
+          "desc": "stage status PASS",
+          "file": "stage_spectral.json",
+          "path": [
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "S-02",
+          "desc": "288 matrices",
+          "file": "stage_spectral.json",
+          "path": [
+            "n_matrices"
+          ],
+          "op": "eq",
+          "value": 288,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "S-03",
+          "desc": "group summary has >= 9 groups",
+          "file": "stage_spectral.json",
+          "path": [
+            "group_summary"
+          ],
+          "op": "len_ge",
+          "value": 9,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "S-04",
+          "desc": "spectral inventory == LoRA/CSSVD module inventory (same names)",
+          "file": "stage_spectral.json",
+          "path": [
+            "names_sha256"
+          ],
+          "op": "equals_other",
+          "value": {
+            "file": "stage_lora.json",
+            "path": [
+              "exact_budgets_and_target_inventory",
+              "names_sha256"
+            ]
+          },
+          "level": "optional",
+          "if_missing": "PARTIAL"
+        }
+      ],
+      "computed": [
+        "spectral_recompute"
+      ]
+    },
+    "CP3.3-CSSVD": {
+      "description": "CSSVD single-task tail rotation: module-level (synthetic, real nn.Linear, real ActivationDropoutAndLinear) and full-model (288 targets) compatibility; efficiency comparison.",
+      "requires_files": [
+        "stage_cssvd.json"
+      ],
+      "checks": [
+        {
+          "id": "C-01",
+          "desc": "synthetic linear: reconstruction, identity at K=0, skew, orthogonality bound, params",
+          "file": "stage_cssvd.json",
+          "path": [
+            "1_synthetic_linear_math",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "C-02",
+          "desc": "real nn.Linear (tail, head, head+rescale; factorised==full)",
+          "file": "stage_cssvd.json",
+          "path": [
+            "2_real_nn_Linear",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "C-03",
+          "desc": "real ActivationDropoutAndLinear incl. fused autograd Function",
+          "file": "stage_cssvd.json",
+          "path": [
+            "3_real_ActivationDropoutAndLinear",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "C-04",
+          "desc": "small group (stack 3 feed-forward) model-level",
+          "file": "stage_cssvd.json",
+          "path": [
+            "4_small_group_stack3_ff",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "optional",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "C-05",
+          "desc": "full target set (288 modules) model-level",
+          "file": "stage_cssvd.json",
+          "path": [
+            "5_full_target_set",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "optional",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "C-06",
+          "desc": "full-set trainable params == 2,231,986",
+          "file": "stage_cssvd.json",
+          "path": [
+            "5_full_target_set",
+            "trainable_params"
+          ],
+          "op": "eq",
+          "value": 2231986,
+          "level": "optional",
+          "if_missing": "PARTIAL"
+        },
+        {
+          "id": "C-07",
+          "desc": "A (full reconstruction) vs B (factorised) equivalence + resource numbers",
+          "file": "stage_cssvd.json",
+          "path": [
+            "6_efficiency_full_vs_factorised_stack3",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "optional",
+          "if_missing": "FAIL"
+        }
+      ]
+    },
+    "CP3.3-OPTIMIZER": {
+      "description": "Near-zero-initialised adapters vs ScaledAdam (default / adapter LR x10) vs AdamW; two-optimizer ownership, GradScaler, resume. Findings (effective/ineffective) are reported, not gated.",
+      "requires_files": [
+        "stage_optimizer.json"
+      ],
+      "checks": [
+        {
+          "id": "O-01",
+          "desc": "two-optimizer scenario (ownership, fp16 GradScaler, resume)",
+          "file": "stage_optimizer.json",
+          "path": [
+            "mixed_two_optimizers_fp16_gradscaler",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "O-02",
+          "desc": "mixed: parameter ownership disjoint",
+          "file": "stage_optimizer.json",
+          "path": [
+            "mixed_two_optimizers_fp16_gradscaler",
+            "ownership_disjoint"
+          ],
+          "op": "truthy",
+          "value": null,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "O-03",
+          "desc": "mixed: optimizer state resume bit-identical",
+          "file": "stage_optimizer.json",
+          "path": [
+            "mixed_two_optimizers_fp16_gradscaler",
+            "resume_state_bit_identical"
+          ],
+          "op": "truthy",
+          "value": null,
+          "level": "required",
+          "if_missing": "FAIL"
+        }
+      ],
+      "computed": [
+        "optimizer_all_combos_measured"
+      ]
+    },
+    "CP3.3-DDP": {
+      "description": "2-GPU DDP training: backward, gradient sync, parameter consistency, optimizer/GradScaler, uneven local batches, rank-0 checkpoint + resume, process hygiene.",
+      "requires_files": [
+        "stage_ddp.json"
+      ],
+      "checks": [
+        {
+          "id": "D-01",
+          "desc": "stage status PASS",
+          "file": "stage_ddp.json",
+          "path": [
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "D-02",
+          "desc": "both worker return codes 0",
+          "file": "stage_ddp.json",
+          "path": [
+            "return_codes"
+          ],
+          "op": "eq",
+          "value": [
+            0,
+            0
+          ],
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "D-03",
+          "desc": "launcher did not have to kill a rank",
+          "file": "stage_ddp.json",
+          "path": [
+            "killed_by_launcher"
+          ],
+          "op": "falsy",
+          "value": null,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "D-04",
+          "desc": "gradient sync + equivalence",
+          "file": "stage_ddp.json",
+          "path": [
+            "ranks",
+            0,
+            "grad_sync",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "D-05",
+          "desc": "training steps (param/scale consistency across ranks)",
+          "file": "stage_ddp.json",
+          "path": [
+            "ranks",
+            0,
+            "train_steps",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "D-06",
+          "desc": "designated-rank checkpoint + resume",
+          "file": "stage_ddp.json",
+          "path": [
+            "ranks",
+            0,
+            "checkpoint_resume",
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "D-07",
+          "desc": "rank 1 PASS",
+          "file": "stage_ddp.json",
+          "path": [
+            "ranks",
+            1,
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "D-08",
+          "desc": "uneven local batches were used (3 vs 2)",
+          "file": "stage_ddp.json",
+          "path": [
+            "ranks",
+            0,
+            "grad_sync",
+            "local_batch_sizes"
+          ],
+          "op": "eq",
+          "value": [
+            3,
+            2
+          ],
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "D-09",
+          "desc": "process group destroyed on rank 0",
+          "file": "stage_ddp.json",
+          "path": [
+            "ranks",
+            0,
+            "process_group_destroyed"
+          ],
+          "op": "truthy",
+          "value": null,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "D-10",
+          "desc": "DDP gradient == average of identically-seeded local gradients (additive; v1 D-04..D-09 kept)",
+          "file": "stage_ddp.json",
+          "path": [
+            "ranks",
+            0,
+            "grad_sync",
+            "ddp_vs_manual_average_rel_err"
+          ],
+          "op": "lt",
+          "value": 1e-05,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "D-11",
+          "desc": "sum of rank-local global-normalised losses == single-process global loss (additive)",
+          "file": "stage_ddp.json",
+          "path": [
+            "ranks",
+            0,
+            "grad_sync",
+            "loss_rel_err"
+          ],
+          "op": "lt",
+          "value": 0.001,
+          "level": "required",
+          "if_missing": "FAIL"
+        }
+      ]
+    },
+    "CP3.3-RESOURCE": {
+      "description": "Bounded synthetic resource profile (VRAM allocated/reserved, fwd/bwd/optimizer/step time, host RAM, checkpoint size). Not a training-throughput commitment.",
+      "requires_files": [
+        "stage_resource.json"
+      ],
+      "checks": [
+        {
+          "id": "R-01",
+          "desc": "A1: 50 s step measured",
+          "file": "stage_resource.json",
+          "path": [
+            "arms",
+            "A1",
+            "workloads",
+            0,
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "R-02",
+          "desc": "A1: 100 s step measured",
+          "file": "stage_resource.json",
+          "path": [
+            "arms",
+            "A1",
+            "workloads",
+            1,
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "optional",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "R-03",
+          "desc": "A3a: 50 s step measured",
+          "file": "stage_resource.json",
+          "path": [
+            "arms",
+            "A3a",
+            "workloads",
+            0,
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "R-04",
+          "desc": "A3a: 100 s step measured",
+          "file": "stage_resource.json",
+          "path": [
+            "arms",
+            "A3a",
+            "workloads",
+            1,
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "optional",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "R-05",
+          "desc": "lora_r8: 50 s step measured",
+          "file": "stage_resource.json",
+          "path": [
+            "arms",
+            "lora_r8",
+            "workloads",
+            0,
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "R-06",
+          "desc": "lora_r8: 100 s step measured",
+          "file": "stage_resource.json",
+          "path": [
+            "arms",
+            "lora_r8",
+            "workloads",
+            1,
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "optional",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "R-07",
+          "desc": "cssvd_p0.4_full: 50 s step measured",
+          "file": "stage_resource.json",
+          "path": [
+            "arms",
+            "cssvd_p0.4_full",
+            "workloads",
+            0,
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "R-08",
+          "desc": "cssvd_p0.4_full: 100 s step measured",
+          "file": "stage_resource.json",
+          "path": [
+            "arms",
+            "cssvd_p0.4_full",
+            "workloads",
+            1,
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "optional",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "R-09",
+          "desc": "cssvd_p0.4_mixed: 50 s step measured",
+          "file": "stage_resource.json",
+          "path": [
+            "arms",
+            "cssvd_p0.4_mixed",
+            "workloads",
+            0,
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "R-10",
+          "desc": "cssvd_p0.4_mixed: 100 s step measured",
+          "file": "stage_resource.json",
+          "path": [
+            "arms",
+            "cssvd_p0.4_mixed",
+            "workloads",
+            1,
+            "status"
+          ],
+          "op": "eq",
+          "value": "PASS",
+          "level": "optional",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "R-11",
+          "desc": "peak allocated VRAM recorded for A1 @50 s",
+          "file": "stage_resource.json",
+          "path": [
+            "arms",
+            "A1",
+            "workloads",
+            0,
+            "peak_allocated_MiB"
+          ],
+          "op": "gt",
+          "value": 0,
+          "level": "required",
+          "if_missing": "FAIL"
+        },
+        {
+          "id": "R-12",
+          "desc": "peak reserved VRAM recorded for A1 @50 s",
+          "file": "stage_resource.json",
+          "path": [
+            "arms",
+            "A1",
+            "workloads",
+            0,
+            "peak_reserved_MiB"
+          ],
+          "op": "gt",
+          "value": 0,
+          "level": "required",
+          "if_missing": "FAIL"
+        }
+      ]
+    }
+  },
+  "status": "APPROVED_CONDITIONAL_SCOPE_LIMITED",
+  "amends": "cp33-criteria-v1 (frozen, unchanged)",
+  "amendment_rationale": [
+    "CORE-19/CORE-21 (v1) demand that EVERY trainable tensor receives a gradient and is updated. Upstream Zipformer2EncoderLayer defines a parameter `bypass_scale` (zipformer.py l.658) that forward never uses (the layer uses `self.bypass`), so 16 tensors can never receive gradients: the v1 criterion is unsatisfiable for ANY correct stock model. Amendment: allow exactly that dead set (16 in A1, 12 in A3b), nothing else, and measure at batch_count=1e6 where pos_emb/attention skipping (ScheduledFloat 0.5 -> 0 at 4000) is off.",
+    "DDP: a full-model single-process gradient reference is not reproducible bit-wise (Swoosh backward uses torch.rand_like stochastic derivative quantisation; train-mode skipping/dropout). Amendment adds explicit loss-equality and DDP-vs-manual-average checks (stricter, additive)."
+  ],
+  "approval": {
+    "approved_by": "user",
+    "date": "2026-11-25",
+    "basis": "user message 'CP3.3 Rerun2 Final Acceptance & Controlled Criteria Amendment' section 2 (conditional approval of v2 r2)",
+    "approved_scope": [
+      "CORE-19",
+      "CORE-21",
+      "CORE-29",
+      "CORE-30",
+      "CORE-31",
+      "CORE-32",
+      "CORE-34",
+      "CORE-35",
+      "D-10",
+      "D-11"
+    ],
+    "not_approved": "any other change",
+    "conditions_verification": "reports/amendment_conditions_verification.json (all 9 conditions PASS)",
+    "proposed_after_observing": [
+      "run_1",
+      "run_2"
+    ],
+    "post_hoc_disclosure": "The exemption lists were derived after seeing run_1/run_2 (from the architecture formula and verified against the pinned icefall source); they are exact names, not patterns.",
+    "limitations": [
+      "D-10 is verified from the in-process measured scalar; sampled gradient vectors were not stored, so it cannot be recomputed offline (cross-checks consistent).",
+      "CORE-12/13/15 statuses read arm statuses computed inside the stage with modified logic; they were re-derived from raw fields in the verification report.",
+      "v1 results are historical and remain official for run_1/run_2 as reported under v1."
+    ],
+    "v1_file": "acceptance_criteria_v1_frozen.json (read-only, unchanged)"
+  },
+  "v1_sha256": "232acb35efe286b3a98c131468bf874d055e16559a18f9a805b56245dcb2ede1"
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "g13.acceptance_criteria/1",
+ "status": "FROZEN_BEFORE_ANY_EXECUTION (pre-registered 2026-11-25; never edit after seeing results - amendments only as separate PROPOSED files)",
+ "scope": "G1.3 Real Audio Pilot (~1 h of train/validation audio). A pilot is NOT dataset readiness and NOT ASR-quality evidence.",
+ "A_mandatory_integrity_gates": {
+   "gates_before_any_audio": ["rights gate cleared by the user (resolved licence status + approval + approved revision)", "REAL_PILOT_APPROVED_BY_USER is True", "dataset revision == pinned 21beffb1...", "Preflight3 acceptance attestation verified (sha256 pinned, fields checked)",
+                              "metadata bundle verified (master manifest / policy / source manifest hashes)", "explicit pilot bounds present", "storage preflight PASS (free - estimated peak >= 5 GiB)", "closure PASS (pinned environment incl. pyarrow 25.0.1)"],
+   "run_checks": ["membership counts exactly 36,590 / 4,592 / 4,617 = 45,799 (exp1-p2-v1)", "shard mapping verified (id, order, row index) against the pinned snapshot", "pilot manifest written BEFORE any audio request",
+                  "planned and actual audio download bytes <= explicit cap", "no internal_test sample selected or fetched", "only train/validation in the manifest", "every selected sample has a terminal ledger row (VALID/WARNING/FAILED), none lost, none duplicated",
+                  "FLAC losslessness verified for 100% of materialised clips (PCM SHA-256)", "all shards verify deeply", "cache bound never exceeded", "free disk never below the 5 GiB headroom", "native Lhotse loader executed (workers 0 and 2) covering each sample once",
+                  "report integrity: single exec_id, no stale reports, embedded sources verified, no audio/weights/credentials/text in the ZIP", "metadata-only I/O: no audio column chunk range requested (hf_metadata stage, if enabled)"]},
+ "B_measurements_reported_not_gated": ["materialisation success rate", "audio QA distribution (silence, clipping, duration drift, warnings)", "exact-duplicate groups", "label review sample ids (human review is a separate step)", "FLAC/WAV ratio distribution (p10/median/p90)", "shard sizes and counts",
+                  "loader throughput (audio-seconds/second) for workers 0 and 2", "cache hits/misses/evictions/peak", "CPU seconds, max RSS, block I/O, peak disk", "strategy A/B/C simulated batch composition and LRU misses; B executed", "coverage statistics of the selection vs candidates",
+                  "Lhotse vs kaldifeat |diff| distribution on pilot clips (mean/median/p95/p99/max)", "application-layer bytes received for metadata and audio ranges"],
+ "C_proposed_quality_thresholds_NOT_APPROVED": {"feature_numeric": {"mean_abs_le": 0.05, "p99_abs_le": 0.5}, "qa": "no QA threshold is proposed here: distributions are reported and the user decides", "note": "nothing is excluded or relabelled by a proposed threshold"},
+ "not_claimed": ["statistical representativeness of the pilot", "full dataset readiness", "ASR accuracy", "cross-session durable resume", "final production shard/cache/sampler configuration"]
+}

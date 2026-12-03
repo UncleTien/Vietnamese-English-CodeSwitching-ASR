@@ -1,0 +1,261 @@
+{
+ "schema": "g14.acceptance_criteria/2",
+ "status": "v2: POST-HOC MEASUREMENT CORRECTION of v1 rule P3, written AFTER observing run g14-materialize-run1 and accepted by the user on that condition (2026-11-27). It does NOT turn the v1 verdict of run1 into a PASS: run1 remains G14_PCM16_NOT_ADOPTED / checker FAIL under v1. v2 is frozen before run2 and applies only from run2 on.",
+ "scope": "G1.4 data preparation of pool A (strict clean row groups). A PASS says the prepared data passed the listed checks. It is NOT TRAINING_DATA_READY (needs human QA) and says nothing about ASR quality or fine-tuning.",
+ "execution_budget": {
+  "pool": {
+   "train_samples": 12604,
+   "validation_samples": 1439,
+   "hours": 33.59,
+   "needed_row_groups": 151,
+   "planned_audio_chunk_bytes": 4283706452,
+   "largest_row_group_audio_bytes": 32174227
+  },
+  "download_caps_bytes": {
+   "audio": 4500000000,
+   "metadata_including_id_footer_and_transcript_columns": 134217728,
+   "per_row_group_audio": 67108864,
+   "basis": "audio cap = planned bytes + about 5% for range overhead; the pilot received 0.007% over plan"
+  },
+  "storage_estimate_bytes": {
+   "work_dir_on_/tmp": {
+    "wav_pcm16_transient": 3869666558,
+    "python_environment_and_icefall": 8000000000,
+    "caches_and_fingerprints": 600000000
+   },
+   "kernel_output_on_/kaggle/working": {
+    "expected": 2300000000,
+    "limit": 8000000000
+   },
+   "observed_free_in_pilot": {
+    "/tmp": 2513000000000,
+    "/kaggle/working": 19500000000
+   },
+   "min_free_headroom": 5368709120
+  },
+  "ram": {
+   "budget_bytes": 17179869184,
+   "machine_bytes_observed": 33600000000,
+   "basis": "one row group (<=32 MiB audio) in memory at a time; pilot max RSS about 1 GB"
+  },
+  "runtime_estimate_minutes": {
+   "materialize_kernel": [
+    30,
+    90
+   ],
+   "verify_kernel": [
+    10,
+    40
+   ],
+   "basis": "linear extrapolation from the pilot (29 s for 53 min of audio including download); the fingerprint stage has no measured basis"
+  },
+  "timeouts_seconds": {
+   "materialize_stage": 10800,
+   "materialize_kernel": 14400,
+   "verify_stage": 5400,
+   "verify_kernel": 7200
+  },
+  "submissions": {
+   "materialize_planned": 1,
+   "verify_planned": 1,
+   "max_per_kernel_type": 2,
+   "second_submission_only_if": "an identified technical defect is fixed in code, with a new notebook, new slug and new one-time authorization; never a blind retry",
+   "private_dataset_create": 1,
+   "extra_dataset_version_only_if": "a real defect of version 1",
+   "status_before_run2": "materialize 1 of 2 used by run1; run2 is the SECOND AND LAST materialize submission; no retry and no run3"
+  },
+  "accelerator": "cpu only"
+ },
+ "mandatory_integrity": {
+  "M01_gates_and_revision": "rights and approval gates open from the recorded user authorization; revision == 21beffb18c4974550a4bec66adb59c516cad1947; live Hub revision matches",
+  "M02_pool_identity": "membership counts exactly 36,590 / 4,592 / 4,617; pool = eligible train/validation rows in clean row groups = exactly the pool-A ids audited locally (digest equality); 12,604 train + 1,439 validation",
+  "M03_layout_and_mapping": "51 shards, 499 row groups, 151 clean, zero layout drift, id->row mapping verified with zero issues",
+  "M04_strict_isolation": "every row group whose audio or transcript column is requested is clean (zero internal_test, zero unknown rows), re-checked at the reader before the request",
+  "M05_range_transport": "every response is HTTP 206 with the exact length; received bytes within both caps; fail closed otherwise",
+  "M06_transcript_reproducibility": "normalised text and normalised keywords computed from the LIVE source text reproduce the locally audited values exactly (pinned digest over raw-text hash, normalised-text hash, keywords)",
+  "M07_accounting": "every pool sample ends with exactly one terminal ledger row (VALID/WARNING/FAILED); none lost or duplicated",
+  "M08_pilot_reproducibility": "all 371 G1.3 pilot samples have byte-identical canonical PCM SHA-256 in this run",
+  "M09_flac_and_shards": "100% of exported clips decode from FLAC to the canonical PCM16 hash; every exported shard verifies deeply; manifest hashes equal ledger hashes",
+  "M10_split_isolation_of_export": "exported train and validation share no sample, video, channel or split group; no internal_test id is present",
+  "M11_leak_and_duplicate_rules_applied": "identifier exclusions from the leak audit are applied; no exact or detected near-duplicate pair crosses the exported train/validation split (train copy excluded); no PCM-identical pair is silently kept across splits",
+  "M12_retention_and_export_allowlist": "raw WAV and extraction caches created by the run are removed after verification (inventory before and after); the export contains only shards, shard sidecars, manifests, ledger, reports, configuration, provenance and SHA256SUMS; no WAV, no parquet, no internal_test audio",
+  "M13_storage_headroom": "free space never below 5 GiB on the work and output filesystems",
+  "M14_evidence_hygiene": "evidence ZIP contains no audio, weights, archives, credentials or transcript text; single execution id; embedded sources and build identity verified; executed on Kaggle"
+ },
+ "audio_quality": {
+  "Q1_failed_fraction_max": {
+   "value": 0.005,
+   "gate": true,
+   "basis": "pilot: 0 failures in 371. A higher failure rate would indicate a systematic source or pipeline problem rather than isolated bad clips. A judgement"
+  },
+  "Q2_frozen_audio_policy": {
+   "gate": true,
+   "rule": "clips whose effect under the existing frozen audio_policy.classify is REVIEW or EXCLUDE are not in the exported train/validation manifests (listed with reasons); thresholds are those already in audio_policy.py / prep_v2.json (clipping >= 1% review, >= 0.1% flag; silence fraction >= 0.98 review; duration drift > 0.02 s flag, > 0.15 s fail)"
+  },
+  "Q3_distributions": {
+   "gate": false,
+   "rule": "duration, RMS, silence fraction, clipping fraction, warnings: reported"
+  }
+ },
+ "pcm16_decision": {
+  "rule": "PCM16 is adopted as the canonical representation ONLY if P1, P2, P3A, P3B and P4 all hold (and the conversion self-test passes); otherwise the export is not published. PCM24->PCM16 is a LOSSY conversion in all cases",
+  "P1_error_bound": {
+   "scope": "every materialised clip",
+   "rule": "max |pcm16/32768 - pcm24/8388608| <= 1 LSB16 (2^-15)",
+   "basis": "theoretical bound of 16-bit truncation or rounding; anything larger means gain, offset or alignment error"
+  },
+  "P2_sample_count": {
+   "scope": "every materialised clip",
+   "rule": "identical sample count"
+  },
+  "P4_fbank": {
+   "scope": "deterministic subset: the 4 clips with the smallest SHA-256(sample_id) in every row group",
+   "rule": "over time-frequency bins whose 24-bit log-mel energy is at least ln(10) above the measured log-mel energy of 16-bit quantisation noise: mean |delta| <= 0.05 and p99 |delta| <= 0.5",
+   "basis": "0.05 / 0.5 are the bounds proposed in the G1.3 criteria (before any 24-bit measurement) for numerically equivalent features; bins within 10 dB of the 16-bit noise floor are excluded from the gate because 16-bit storage cannot represent them by construction",
+   "diagnostic_not_gated": "the same statistics over ALL bins, and the fraction of bins below the floor"
+  },
+  "diagnostics": "per-clip error RMS, mean error, SNR distribution, fraction of source samples with non-zero low 8 bits",
+  "P3A0_conversion_selftest": {
+   "scope": "the runtime's own libraries, before any dataset audio is requested",
+   "rule": "over all 2^24 signed 24-bit values, the pipeline path (FLAC PCM_24 -> decode_bytes -> to_target -> WAV PCM_16 -> int16) equals floor(v/256), and the FLAC PCM_24 round trip is exact",
+   "basis": "verifies the DEFINED quantisation instead of assuming it. Locally verified with soundfile 0.14.0 / libsndfile 1.2.2: 0 mismatches vs floor(v/256); about 8.4 million mismatches vs rounding or truncation toward zero. Mechanism: python-soundfile enables SFC_SET_CLIPPING, libsndfile then converts float as lrintf(x*2^31) >> 16"
+  },
+  "P3A_bit_exact_quantisation": {
+   "scope": "every sample of every materialised clip",
+   "rule": "source is mono 16 kHz PCM_24 and every PCM16 sample equals floor(v/256) = v >> 8 (arithmetic shift) of the signed 24-bit source sample",
+   "basis": "states the conversion exactly; excludes gain, offset, dither, rounding changes, misalignment, wrap-around and artificial clamping"
+  },
+  "P3B_rail_occupancy": {
+   "scope": "every sample of every materialised clip; implemented independently of P3A with integer thresholds on the source",
+   "rule": "+32767 is occupied exactly where v >= 32767*256; -32768 is occupied exactly where v < -32767*256; no spurious rail, no missed rail, no wrap-around or sign flip (v>=256 -> y>0; v<=-512 -> y<0). -32767 is NOT a rail",
+   "basis": "keeps the purpose of v1 P3 (no clipping introduced by the conversion) with the real PCM16 limits -32768 and +32767. Given P3A it is implied mathematically; it is kept as a separate implementation of the clipping property with its own positive controls"
+  },
+  "clipping_reported_not_gated": "three different things, reported separately: (1) source rail occupancy: samples already at the 24-bit limits (-2^23 or 2^23-1) in the source; (2) quantisation-induced rail occupancy: samples at a 16-bit rail although below the 24-bit limit (inside the outermost 16-bit step); (3) conversion clipping: any P3A/P3B violation. The frozen audio policy (fraction of |y|>=32700) is unchanged and still decides REVIEW/flags",
+  "v1_P3_diagnostic_not_gated": "the v1 P3 counts are recomputed per clip; for every clip v1 would flag, report whether all samples counted only in the output are -32767 values that are not at a rail. This is the direct evidence about run1's 106 clips (together with PCM hash equality between run1 and run2, checked locally)"
+ },
+ "transcript_quality": {
+  "T1_no_empty": {
+   "gate": true,
+   "rule": "no exported record has an empty raw or normalised transcript"
+  },
+  "T2_normalised_alphabet": {
+   "gate": true,
+   "rule": "exported normalised text has no digit, punctuation, symbol or lower-case character and is NFC",
+   "basis": "the audited tokenizer vocabulary has none of these; they would become <unk>"
+  },
+  "T3_no_unk": {
+   "gate": true,
+   "rule": "zero <unk> ids under the real Gipformer SentencePiece model in exported records",
+   "basis": "an <unk> target cannot be produced by the model"
+  },
+  "T4_numbers": {
+   "gate": true,
+   "rule": "no record with an unresolved or variant-reading number (excluded by the frozen membership policy exp1-p2-v1)"
+  },
+  "T5_diagnostics": {
+   "gate": false,
+   "rule": "token and word length distributions, words per second, keyword preservation, English token preservation, label-version disagreement: reported. A keyword label that is absent from the text is flagged, not corrected"
+  },
+  "not_measured_by_machine": "whether the transcript matches the speech: only human review can say. No ASR or LLM output is treated as ground truth"
+ },
+ "duplicates": {
+  "exact": "canonical PCM16 SHA-256; existing audio_dedup rules",
+  "near": {
+   "method": "Haitsma-Kalker robust sub-fingerprint (ISMIR 2002): 32-bit sub-fingerprints from 33 log-spaced bands 300-2000 Hz, 256-sub-fingerprint block, declared match when a block bit error rate is below 0.35 (the paper's threshold, not tuned here)",
+   "in_run_validation": "detection rate on controlled perturbations of real pool clips (gain, added noise 20 dB SNR, leading crop, 8 kHz round trip), detection on same-video time-overlapping pairs sharing >= 4 s, and matches among random unrelated pairs; all reported",
+   "action": "cross-split match: exclude the train copy; within-split match: flag only",
+   "limits": "published validation was on music; speed or pitch change, re-recording, another take, shared speech shorter than about 3 s and heavy distortion are not covered; no match is not proof of no duplicate"
+  }
+ },
+ "training_compatibility": {
+  "C1_cutset": {
+   "gate": true,
+   "rule": "native Lhotse recordings/supervisions/cuts build from the export and validate; num_samples equals decoded samples"
+  },
+  "C2_sampler_coverage": {
+   "gate": true,
+   "rule": "a full epoch with DynamicBucketingSampler over every exported train and validation cut yields each exactly once (workers 2 for the full pass, workers 0 on a subset)"
+  },
+  "C3_fbank": {
+   "gate": true,
+   "rule": "on-the-fly 80-bin Fbank finite for every batch; frame lengths consistent with sample counts"
+  },
+  "C4_targets": {
+   "gate": true,
+   "rule": "token ids in range and non-unk; every exported TRAIN and VALIDATION record has target length <= encoder output length (Zipformer2 ((T-7)//2+1)//2); violators are excluded with a reason (the icefall recipe drops them)"
+  },
+  "C5_determinism_resume": {
+   "gate": true,
+   "rule": "same seed gives identical batches twice; resuming the sampler from a saved state yields exactly the remaining batches"
+  },
+  "C6_invalid_samples": {
+   "gate": true,
+   "rule": "corrupted audio, missing file and wrong sample count raise a visible error; nothing is silently skipped"
+  },
+  "C7_k2_and_cpu_loss": {
+   "gate": false,
+   "rule": "k2 RaggedTensor from real token ids; CPU forward and pruned RNN-T loss on a few real batches, finite. If the runtime does not support it on CPU: NOT_VERIFIED. No optimizer step, no training, no decoding, no accuracy figure"
+  }
+ },
+ "cross_session": {
+  "X1_private_dataset": {
+   "gate": true,
+   "rule": "dataset is private, ready, the expected version"
+  },
+  "X2_integrity": {
+   "gate": true,
+   "rule": "in a new CPU session the mounted files equal SHA256SUMS exactly (no missing, extra or changed file)"
+  },
+  "X3_reuse": {
+   "gate": true,
+   "rule": "loader (workers 0 and 2) reads a bounded subset of the mounted shards with coverage and matching hashes"
+  }
+ },
+ "human_qa": {
+  "required_for_TRAINING_DATA_READY": true,
+  "minimum_samples": 40,
+  "rule": "a stratified package is prepared; until a person completes the review form the status cannot be TRAINING_DATA_READY"
+ },
+ "research_limitations_to_report": [
+  "pool A is not a random sample of the dataset (representativeness report)",
+  "validation has few channels",
+  "no topic metadata",
+  "transcripts are machine produced and not human verified",
+  "identifier/hash leak audit cannot prove absence of benchmark overlap",
+  "no ASR accuracy is measured"
+ ],
+ "dispositions": [
+  "G14_DATA_CHECKS_PASS_PENDING_HUMAN_QA",
+  "G14_FAILED_MANDATORY",
+  "G14_PCM16_NOT_ADOPTED",
+  "G14_INCOMPLETE"
+ ],
+ "supersedes": {
+  "v1_file": "audio_pipeline/config/g14_acceptance_criteria.json",
+  "v1_sha256": "c405e192216ac93b8f4114587f60d915e35947d3fda25a54e7ff596cf16e625f"
+ },
+ "v1_to_v2_changes": [
+  {
+   "item": "pcm16_decision.P3_no_new_clipping",
+   "v1": {
+    "scope": "every materialised clip",
+    "rule": "number of 16-bit full-scale samples (|y| >= 32767) <= number of source samples with |x| >= 32767/32768"
+   },
+   "v2": "removed; replaced by P3A0, P3A and P3B",
+   "rationale": "v1 counted |y|>=32767 against |x|>=32767/32768. The negative PCM16 rail is -32768, so -32767 is not full scale; under floor quantisation a source value in (-32767*256, -32766*256) gives -32767 and was counted as new clipping. Reproduced with the pipeline code (source -32766.5 LSB16 -> -32767 fails v1; the mirrored positive value passes). The rule was written by the assistant; synthetic test signals had amplitude 0.25 and could not expose it. How many of run1's 106 flagged clips are explained by this is NOT established by run1 evidence"
+  },
+  {
+   "item": "pcm16_decision.rule",
+   "v1": "PCM16 is adopted as the canonical representation ONLY if P1-P4 all hold; otherwise the export is not published. PCM24->PCM16 is a LOSSY conversion in all cases",
+   "v2": "PCM16 is adopted as the canonical representation ONLY if P1, P2, P3A, P3B and P4 all hold (and the conversion self-test passes); otherwise the export is not published. PCM24->PCM16 is a LOSSY conversion in all cases",
+   "rationale": "follows from the replacement of P3"
+  },
+  {
+   "item": "evidence collection (implementation, no criterion changed)",
+   "v1": "transport, isolation and resource checks recorded at the end of the stage",
+   "v2": "recorded as soon as measurable, before the PCM16 decision, with per-clip conversion findings kept as evidence",
+   "rationale": "run1 lost these records when it stopped at the PCM16 decision"
+  }
+ ],
+ "unchanged": "P1, P2, P4, every mandatory integrity criterion (M01-M14), audio quality (Q1-Q3), transcript (T1-T5), duplicates, training compatibility (C1-C7), cross-session (X1-X3), human QA, download/storage/RAM/runtime/timeouts budget and the submission budget"
+}

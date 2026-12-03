@@ -1,0 +1,178 @@
+{
+ "schema": "g4.protocol/1",
+ "status": "FROZEN_BEFORE_ANY_G4_DECODE_OR_TRAINING (2026-11-28). Never edit after results; technical changes go to a separate amendment file with the reason.",
+ "authorization": "research/training_feasibility/authorization/g4_authorization_2026-11-28.md",
+ "based_on": "research/training_feasibility/g4/G4_04_proposal.md; deviations listed in amendments_to_proposal",
+ "unchanged_from_g3": "T1-T5, dataset membership, references, scorer (g2_score + g3.metrics), greedy decoding, G3 batch composition",
+ "pretrained": {
+  "sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2"
+ },
+ "E1": {
+  "formula": "theta(a) = (1-a)*theta0 + a*thetaFT over every floating tensor; non-floating tensors (none present) would be copied from theta0 and reported",
+  "checkpoints": {
+   "lo": {
+    "path": "checkpoints/g3/stageB/g3_ckpt_StageB1abl/g3b-A1sup-lrp00045-u-s0.pt",
+    "sha256": "bcaf4cbafb711c276e68e9f3d517d7941987363d27b30f161bc6e30efbec1e67",
+    "run": "g3b-A1sup-lrp00045-u-s0"
+   },
+   "hi": {
+    "path": "checkpoints/g3/stageB/g3_ckpt_StageB1core/g3b-A1-u-s0.pt",
+    "sha256": "436772195ba010e10497654328d6ed3ab3fe38db37d9836d1f6a60b9bc92c5f5",
+    "run": "g3b-A1-u-s0"
+   }
+  },
+  "grid": {
+   "lo": [
+    0.5,
+    0.75
+   ],
+   "hi": [
+    0.15,
+    0.25,
+    0.35,
+    0.5
+   ]
+  },
+  "excluded_candidates_and_why": "A1+KBS (almost the same displacement and metrics as A1 hi), A3a (output side only, covered by E2 factorial), LoRA/CSSVD (interpolation equals scaling the adapter, which can only reduce their keyword gain for alpha<=1); alpha>1 excluded",
+  "refinement_rule": "after all 6 points. A point is feasible if hard constraints hold. For each family use its grid points plus alpha=0 (pretrained) and alpha=1 (G3 result). better family = the one whose feasible interpolation or endpoint point with alpha>0 has the highest strict keyword recall (tie: 'lo'); if neither has a feasible point with alpha>0, better family = the one whose smallest infeasible alpha has the higher keyword recall. In that family let af = largest feasible alpha and ai = smallest infeasible alpha > af. Evaluate af+0.05 and af+0.10, keeping only values < ai - 1e-9; if af = 0, evaluate ai-0.05 and ai-0.10 instead (only values > 0). If no infeasible alpha > af exists, no refinement. At most 2 refinement points in total.",
+  "screening_subset": "none: every point is decoded on the full validation set (1,436) and FLEURS dev (361)"
+ },
+ "E2": {
+  "runs": [
+   {
+    "run_id": "g4e2a-A1-enc00045-out0045-u-s0",
+    "encoder_lr": 0.00045,
+    "output_lr": 0.0045
+   },
+   {
+    "run_id": "g4e2b-A1-enc0045-out00045-u-s0",
+    "encoder_lr": 0.0045,
+    "output_lr": 0.00045
+   }
+  ],
+  "output_side_modules": [
+   "decoder",
+   "joiner",
+   "simple_am_proj",
+   "simple_lm_proj"
+  ],
+  "encoder_side_modules": [
+   "encoder_embed",
+   "encoder"
+  ],
+  "expected_params": {
+   "total": 68625511,
+   "output_side": 4631408,
+   "encoder_side": 63994103
+  },
+  "grouping": "base lr = encoder_lr; module.lr_scale = output_lr/encoder_lr on the four output-side modules; groups built by the pinned icefall get_parameter_groups_with_lrs; the stage asserts every trainable parameter is in exactly one group with the intended lr, and logs both group lr values at every step (ratio must stay constant to 1e-9 relative)",
+  "same_as_g3": {
+   "init": "pinned pretrained",
+   "sampler": "uniform",
+   "epochs": 4,
+   "seed_index": 0,
+   "base_seed": 20261128,
+   "plan_sha256": "07754faafcf7cf502d2de71ed99a76e86b2d03c6ba4b5c9566be734381bf745d",
+   "optimizer": "ScaledAdam(clipping_scale=2.0)+Eden(100000,100)",
+   "loss_precision_augmentation_features_tokenizer_decoding": "g3 code paths unchanged"
+  },
+  "controls": [
+   "g3b-A1-u-s0 (0.0045/0.0045)",
+   "g3b-A1sup-lrp00045-u-s0 (0.00045/0.00045)"
+  ],
+  "declared_confounds": [
+   "ScaledAdam clips per parameter group: two groups here, one group in both G3 controls (G3 full/partial FT runs: percent clipped median 2-2.5, max 17)",
+   "separate Kaggle sessions: GPU nondeterminism (observed between stage A and stage B epoch 1 of the same config: about 0.12 WER and 0.4 keyword-recall points)",
+   "single seed",
+   "extra per-epoch FLEURS decode and checkpoint writes (evaluation only; the training RNG is re-seeded at every step)"
+  ],
+  "smoke": "limited smoke gate in the same kernel (A0 reproduces G2; step-0 identity; finite loss/grads; frozen none; reload) plus the grouping assertions; no training if it fails",
+  "no_other_runs": true
+ },
+ "retention": {
+  "epoch0": "the pinned pretrained checkpoint (by SHA-256, not copied)",
+  "per_epoch": "model file (full state + epoch, global step, run config, optimizer groups, lr history, pins, plan sha) and a separate train-state file (optimizer, scheduler, grad scaler, counters, next epoch) for epochs 1-4 of both runs; never overwritten",
+  "disk_preflight": "abort before training if the checkpoint filesystem has less than 9 GiB free",
+  "local_copy": "all 8 model files and the two epoch-4 train states are downloaded and hash-verified; the other train states stay in the private kernel output with SHA-256 recorded",
+  "g3_checkpoints": "never deleted"
+ },
+ "evaluation": {
+  "E1_E3": "local CPU fp32, greedy_search_batch, G3 batch composition (verified token-identical to the T4 for pretrained and full FT on all 1,436 + 361)",
+  "E2": "in-kernel per epoch, final per-epoch numbers from each checkpoint RELOADED from disk, scored again locally",
+  "controls": "G3 metrics of pretrained, A1 lo, A1 hi, CSSVD, CSSVD+KBS are reused (same decode configuration; local/T4 identity verified for non-SVD models; SVD models were measured on the training platform)"
+ },
+ "keyword_groups": {
+  "definition": "as G3: train frequency of a keyword type = number of strict whole-token occurrences in TRAIN transcripts only",
+  "frequent": ">=20",
+  "medium": "5-19",
+  "rare": "1-4",
+  "train_unseen": "0",
+  "report": "hits, occurrence denominator, keyword types with denominator>0, recall, channel-bootstrap 95% CI (2000, seed 0), paired difference vs pretrained and vs CSSVD s0",
+  "known_denominators": {
+   "frequent": [
+    268,
+    147
+   ],
+   "medium": [
+    893,
+    493
+   ],
+   "rare": [
+    211,
+    127
+   ],
+   "train_unseen": [
+    47,
+    28
+   ]
+  },
+  "caveat": "train-unseen does not mean unseen in pretraining; with 47 occurrences no reliable conclusion is expected for that group"
+ },
+ "selection": {
+  "hard_constraints": [
+   "T2 as frozen: FLEURS WER - pretrained FLEURS WER <= 0.5 points, unrounded (limit 7.2256 %; the authorisation's '<= 7.23 %' is its rounded form)",
+   "T3 as frozen",
+   "checkpoint exists and reloads",
+   "no dataset-integrity or protocol violation"
+  ],
+  "objective": "highest strict keyword recall among feasible candidates",
+  "ties": "candidates within 1.0 point of the maximum: lowest FLEURS WER, then smaller alpha / earlier epoch, then candidate id",
+  "candidate_pool": "G3 seed-0 checkpoints (stage A and stage B), the E1 points, E2 epochs 1-4 of both runs, the E3 points. Stage C seeds are replicates, not candidates",
+  "no_feasible_candidate": "report that none was found; constraints are never relaxed",
+  "labels": "validation and FLEURS dev are development / model-selection data; the selection is NOT independent confirmation; Gipbench, internal_test and FLEURS test are never used",
+  "finalists": "E1: per family the feasible point with highest strict keyword recall; E2: per run the feasible epoch with highest strict keyword recall, and epoch 4; E3: the feasible point with highest strict keyword recall"
+ },
+ "E3": {
+  "source_rule": "after E2. Among E2 checkpoints that violate T2 and have strict keyword recall above the best feasible candidate so far, pick the one with the highest (KW - KW_pretrained) / (FLEURS_WER - FLEURS_WER_pretrained) (tie: higher KW). If none exists, E3 is not run and this is reported.",
+  "alpha_rule": "a* = 0.5 / (FLEURS_WER_source - FLEURS_WER_pretrained); evaluate {a*-0.10, a*, a*+0.10, a*+0.20}, each rounded to the nearest 0.05, keeping unique values in (0,1). At most 4 points, no refinement."
+ },
+ "acceptance": {
+  "aspirational_targets": {
+   "validation_wer_max": 11.0,
+   "validation_cer_max": 7.5,
+   "kw_strict_recall_min": 50.0,
+   "fleurs_wer_max": 7.23
+  },
+  "G4-A_screening": "T1-T3 hold AND strict keyword recall >= 41.55 (best feasible G3, 38.55, + 3) AND paired difference vs CSSVD seed 0 has a 95% CI excluding 0",
+  "G4-B_confirmation": "requires untouched data (internal_test, FLEURS test): NOT AUTHORISED",
+  "stop_gate": "if after E1-E3 no candidate meets G4-A, report the Pareto front as the result; no E4"
+ },
+ "resources": {
+  "E2_gpu_device_hours_max": 2.2,
+  "kernel_timeout_s": 3900,
+  "stage_deadline_s": 3300,
+  "submissions": "one; no automatic retry; no cancel/resubmit because of queueing",
+  "total_g3_plus_g4_gpu_device_hours_max": 15,
+  "used_before_g4": 10.58,
+  "counting": "kernel session wall time x 2 (T4 x2)",
+  "E4": "NOT AUTHORISED"
+ },
+ "amendments_to_proposal": [
+  "hard constraints follow the authorisation message: the proposal's extra condition 'validation WER <= pretrained' is dropped (WER is reported)",
+  "E2 naming follows the authorisation (E2a = encoder low / output high)",
+  "all E2 epochs are selection candidates (retention was requested to find intermediate balances); this widens selection and increases optimism",
+  "refinement and E3 rules made fully deterministic",
+  "T2 applied unrounded (stricter than the rounded 7.23)"
+ ],
+ "benchmarks": "Gipbench C0/C1 influenced the research direction of G4 at design level; they are not used for selection or tuning and are not re-run"
+}

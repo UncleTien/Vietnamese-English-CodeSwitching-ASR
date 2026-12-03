@@ -1,0 +1,69 @@
+{
+ "stage": "A",
+ "jobs": [
+  {
+   "run_id": "g3a-A1-lrp0045-u-s0",
+   "method": "A1",
+   "lr": 0.0045,
+   "sampler": "uniform",
+   "epochs": 1,
+   "seed_index": 0
+  },
+  {
+   "run_id": "g3a-C-lrp045-u-s0",
+   "method": "C",
+   "lr": 0.045,
+   "sampler": "uniform",
+   "epochs": 1,
+   "seed_index": 0
+  },
+  {
+   "run_id": "g3a-L-lrp045-u-s0",
+   "method": "L",
+   "lr": 0.045,
+   "sampler": "uniform",
+   "epochs": 1,
+   "seed_index": 0
+  },
+  {
+   "run_id": "g3a-A1-lrp00045-u-s0",
+   "method": "A1",
+   "lr": 0.00045,
+   "sampler": "uniform",
+   "epochs": 1,
+   "seed_index": 0
+  },
+  {
+   "run_id": "g3a-C-lrp0045-u-s0",
+   "method": "C",
+   "lr": 0.0045,
+   "sampler": "uniform",
+   "epochs": 1,
+   "seed_index": 0
+  },
+  {
+   "run_id": "g3a-L-lrp0045-u-s0",
+   "method": "L",
+   "lr": 0.0045,
+   "sampler": "uniform",
+   "epochs": 1,
+   "seed_index": 0
+  },
+  {
+   "run_id": "g3a-A3a-lrp0045-u-s0",
+   "method": "A3a",
+   "lr": 0.0045,
+   "sampler": "uniform",
+   "epochs": 1,
+   "seed_index": 0
+  },
+  {
+   "run_id": "g3a-A3a-lrp00045-u-s0",
+   "method": "A3a",
+   "lr": 0.00045,
+   "sampler": "uniform",
+   "epochs": 1,
+   "seed_index": 0
+  }
+ ]
+}

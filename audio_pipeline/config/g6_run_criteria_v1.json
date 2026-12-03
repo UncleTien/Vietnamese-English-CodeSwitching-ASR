@@ -1,0 +1,49 @@
+{
+ "id": "g6_run_criteria_v1",
+ "written": "2026-12-03, before any G6 GPU use",
+ "resources": {
+  "cap_aggregate_gpu_hours": 2.33,
+  "research_budget_gpu_hours": 15,
+  "used_before": 12.58,
+  "devices": 2,
+  "kernel_timeout_s": 4100,
+  "max_billed_device_seconds": 8200,
+  "stage_deadline_s": 3800,
+  "stage_end_margin_s": 150,
+  "min_seconds_for_pair": 2600,
+  "project_at": [
+   150,
+   300,
+   600
+  ],
+  "tail_seconds": 90,
+  "smoke_timeout_s": 600,
+  "submissions": "one; no automatic retry"
+ },
+ "recipe": {
+  "steps": 1134,
+  "virtual_epoch_steps": 378,
+  "seed": 20262128,
+  "seed_index": 1,
+  "encoder_lr": 0.0045,
+  "output_lr": 0.00045,
+  "alpha": 0.5,
+  "checkpoint_steps": [
+   378,
+   756,
+   1134
+  ],
+  "final_checkpoint_used": "step 1134 in both arms"
+ },
+ "arms": {
+  "control": {
+   "plan_sha256": "68a1595358c5236a0261d940ed5adca10834f4bd8ba882153d4aa2b20ae0c311",
+   "samples": 12597
+  },
+  "diverse": {
+   "plan_sha256": "515cba6f14921c591808753c6aa9857e4cdabe7c23130051a80c89dd30e5e886",
+   "samples": 36553
+  }
+ },
+ "model_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2"
+}

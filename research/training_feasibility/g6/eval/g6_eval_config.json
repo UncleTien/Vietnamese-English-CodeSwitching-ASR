@@ -1,0 +1,17 @@
+{
+ "id": "g6_eval_config_v1",
+ "written": "2026-12-03, before any E6 training output",
+ "alpha": 0.5,
+ "pretrained_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+ "replicates": 10000,
+ "bootstrap_seed": 0,
+ "min_valid_replicates_fraction": 0.95,
+ "min_occurrences": 30,
+ "min_channels": 10,
+ "overall_recall_margin": 1.0,
+ "T2_margin": 0.5,
+ "T3_margin": 0.5,
+ "rare_definition": "1-4 labelled strict occurrences in Pool A (control corpus)",
+ "multiplicity": "one primary test; Holm within (a) six secondary diverse-vs-control metrics and (b) the exploratory band and lexical groups",
+ "missing_predictions": "removed from every model; primary claim withheld if any confirmation id is missing"
+}

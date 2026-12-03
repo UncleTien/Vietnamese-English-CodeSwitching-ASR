@@ -1,0 +1,9 @@
+{
+ "schema": "g3.amendment/1",
+ "amends": "g3_protocol_v1.json (unchanged)",
+ "written": "2026-11-28 after Stage A results, before any Stage B submission",
+ "changes": [
+  {"id": "AM1-1", "type": "SUPPLEMENTARY_ARM_POST_HOC", "change": "add run g3b-A1sup-lrp00045-u-s0: full fine-tuning at lr 0.00045, 4 epochs, uniform. The pre-registered A1 arm (lr 0.0045, chosen by the frozen rule) is kept unchanged.", "reason": "in stage A the rule-selected A1 lr violated T2 (FLEURS +2.11 points) while lr 0.00045 met T1-T3. The rule did not use FLEURS by design.", "consequence": "this arm was motivated by a FLEURS result, so FLEURS is not an untouched criterion for it; it is reported as supplementary and post-hoc. It makes the control STRONGER, not the proposed method."},
+  {"id": "AM1-2", "type": "EXECUTION_ONLY", "change": "stage B is split into two concurrent private kernels (core: A1, C, L, A3a uniform; ablation: A1 kbs, C kbs, A1sup). Same seeds, same deterministic batch plans, same protocol.", "reason": "wall-clock deadline; device-hours unchanged"}
+ ]
+}

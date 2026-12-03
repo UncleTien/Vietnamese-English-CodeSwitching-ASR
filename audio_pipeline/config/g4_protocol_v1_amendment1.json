@@ -1,0 +1,17 @@
+{
+ "schema": "g4.protocol_amendment/1",
+ "id": "AM1",
+ "written": "2026-11-29, AFTER the in-kernel per-epoch validation/FLEURS numbers of E2 were visible in the kernel logs (post-hoc technical change; declared as such)",
+ "reason": "kernel g4-e2-layerwise-run1 reached the in-stage deadline inside epoch 4 of both runs (per-epoch overhead underestimated by the assistant). The in-kernel reload-and-decode step of the saved epoch checkpoints therefore never ran.",
+ "AM1-1_reload_verification": "performed locally on CPU instead: each epoch 1-3 model file is downloaded, its SHA-256 must equal the run record, it is loaded with the unchanged loader into a fresh model and decoded on the full validation set and FLEURS dev. A checkpoint is a valid candidate only if on both splits at least 99 % of token sequences equal the in-kernel in-memory hypotheses of the same epoch (same tolerance as the G3 checker). Metrics for selection come from the local reload decode.",
+ "AM1-2_incomplete_runs": "epoch 4 of E2a and E2b is NOT_EXECUTED. Epochs 1-3 stay candidates as pre-registered. No further GPU submission: the E2 cap (2.2 GPU-h) has 0.2 left and only one submission was authorised.",
+ "AM1-3_2x2": "the pre-registered 4-epoch 2x2 comparison cannot be made. Reported instead: epoch 1 (controls = G3 stage-A one-epoch runs, validation and FLEURS) and epochs 2-3 on validation only (G3 four-epoch controls have no per-epoch FLEURS). Descriptive only.",
+ "unchanged": [
+  "hard constraints",
+  "objective and tie rule",
+  "candidate pool definition",
+  "E3 source and alpha rules",
+  "acceptance G4-A",
+  "T1-T5"
+ ]
+}
