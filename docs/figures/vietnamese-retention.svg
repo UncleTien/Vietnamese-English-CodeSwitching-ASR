@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 390" role="img" aria-labelledby="heading detail">
+<title id="heading">Vietnamese recognition after adaptation</title>
+<desc id="detail">Held-out FLEURS Vietnamese test · paired change from A0 with 95% intervals</desc>
+<rect width="850" height="390" fill="#ffffff" rx="16"/>
+<g font-family="system-ui, -apple-system, sans-serif" fill="#172636">
+<text x="27.00" y="37.00" text-anchor="start" font-size="24" fill="#172636" font-weight="650">Vietnamese recognition after adaptation</text>
+<text x="27.00" y="64.00" text-anchor="start" font-size="15" fill="#43576a">Held-out FLEURS Vietnamese test · paired change from A0 with 95% intervals</text>
+<line x1="231.00" y1="101.00" x2="231.00" y2="322.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="231.00" y="345.00" text-anchor="middle" font-size="15" fill="#43576a">-0.2</text>
+<line x1="304.29" y1="101.00" x2="304.29" y2="322.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="304.29" y="345.00" text-anchor="middle" font-size="15" fill="#43576a">0</text>
+<line x1="377.57" y1="101.00" x2="377.57" y2="322.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="377.57" y="345.00" text-anchor="middle" font-size="15" fill="#43576a">0.2</text>
+<line x1="450.86" y1="101.00" x2="450.86" y2="322.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="450.86" y="345.00" text-anchor="middle" font-size="15" fill="#43576a">0.4</text>
+<line x1="524.14" y1="101.00" x2="524.14" y2="322.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="524.14" y="345.00" text-anchor="middle" font-size="15" fill="#43576a">0.6</text>
+<line x1="597.43" y1="101.00" x2="597.43" y2="322.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="597.43" y="345.00" text-anchor="middle" font-size="15" fill="#43576a">0.8</text>
+<line x1="670.71" y1="101.00" x2="670.71" y2="322.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="670.71" y="345.00" text-anchor="middle" font-size="15" fill="#43576a">1</text>
+<line x1="744.00" y1="101.00" x2="744.00" y2="322.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="744.00" y="345.00" text-anchor="middle" font-size="15" fill="#43576a">1.2</text>
+<text x="487.50" y="370.00" text-anchor="middle" font-size="15" fill="#43576a">Difference in WER (percentage points)</text>
+<line x1="487.50" y1="101.00" x2="487.50" y2="322.00" stroke="#986014" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="493.50" y="92.00" text-anchor="start" font-size="13" fill="#986014">Margin +0.50</text>
+<text x="27.00" y="129.00" text-anchor="start" font-size="15" fill="#172636" font-weight="650">E3</text>
+<line x1="284.73" y1="125.00" x2="406.45" y2="125.00" stroke="#137665" stroke-width="2"/>
+<line x1="284.73" y1="120.00" x2="284.73" y2="130.00" stroke="#137665" stroke-width="2"/>
+<line x1="406.45" y1="120.00" x2="406.45" y2="130.00" stroke="#137665" stroke-width="2"/>
+<circle cx="346.31" cy="125.00" r="6" fill="#137665"/>
+<text x="416.45" y="129.00" text-anchor="start" font-size="13" fill="#137665">+0.11</text>
+<text x="27.00" y="173.00" text-anchor="start" font-size="15" fill="#172636">E1</text>
+<line x1="384.73" y1="169.00" x2="530.85" y2="169.00" stroke="#285981" stroke-width="2"/>
+<line x1="384.73" y1="164.00" x2="384.73" y2="174.00" stroke="#285981" stroke-width="2"/>
+<line x1="530.85" y1="164.00" x2="530.85" y2="174.00" stroke="#285981" stroke-width="2"/>
+<circle cx="455.57" cy="169.00" r="6" fill="#285981"/>
+<text x="540.85" y="173.00" text-anchor="start" font-size="13" fill="#285981">+0.41</text>
+<text x="27.00" y="217.00" text-anchor="start" font-size="15" fill="#172636">CSSVD-inspired + KBS</text>
+<line x1="328.31" y1="213.00" x2="496.24" y2="213.00" stroke="#285981" stroke-width="2"/>
+<line x1="328.31" y1="208.00" x2="328.31" y2="218.00" stroke="#285981" stroke-width="2"/>
+<line x1="496.24" y1="208.00" x2="496.24" y2="218.00" stroke="#285981" stroke-width="2"/>
+<circle cx="410.74" cy="213.00" r="6" fill="#285981"/>
+<text x="506.24" y="217.00" text-anchor="start" font-size="13" fill="#285981">+0.29</text>
+<text x="27.00" y="261.00" text-anchor="start" font-size="15" fill="#172636">CSSVD-inspired</text>
+<line x1="337.28" y1="257.00" x2="494.42" y2="257.00" stroke="#285981" stroke-width="2"/>
+<line x1="337.28" y1="252.00" x2="337.28" y2="262.00" stroke="#285981" stroke-width="2"/>
+<line x1="494.42" y1="252.00" x2="494.42" y2="262.00" stroke="#285981" stroke-width="2"/>
+<circle cx="416.35" cy="257.00" r="6" fill="#285981"/>
+<text x="504.42" y="261.00" text-anchor="start" font-size="13" fill="#285981">+0.31</text>
+<text x="27.00" y="305.00" text-anchor="start" font-size="15" fill="#172636">Full FT, lower LR</text>
+<line x1="486.32" y1="301.00" x2="689.23" y2="301.00" stroke="#285981" stroke-width="2"/>
+<line x1="486.32" y1="296.00" x2="486.32" y2="306.00" stroke="#285981" stroke-width="2"/>
+<line x1="689.23" y1="296.00" x2="689.23" y2="306.00" stroke="#285981" stroke-width="2"/>
+<circle cx="587.24" cy="301.00" r="6" fill="#285981"/>
+<text x="699.23" y="305.00" text-anchor="start" font-size="13" fill="#285981">+0.77</text>
+</g>
+</svg>

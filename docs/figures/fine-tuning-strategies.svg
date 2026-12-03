@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 493" role="img" aria-labelledby="heading detail">
+<title id="heading">Development recall by strategy</title>
+<desc id="detail">CodeSwitch_OM validation · four-epoch G3 comparisons and G4-selected E3</desc>
+<rect width="850" height="493" fill="#ffffff" rx="16"/>
+<g font-family="system-ui, -apple-system, sans-serif" fill="#172636">
+<text x="27.00" y="37.00" text-anchor="start" font-size="24" fill="#172636" font-weight="650">Development recall by strategy</text>
+<text x="27.00" y="64.00" text-anchor="start" font-size="15" fill="#43576a">CodeSwitch_OM validation · four-epoch G3 comparisons and G4-selected E3</text>
+<line x1="231.00" y1="95.00" x2="231.00" y2="426.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="231.00" y="449.00" text-anchor="middle" font-size="15" fill="#43576a">0</text>
+<line x1="304.29" y1="95.00" x2="304.29" y2="426.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="304.29" y="449.00" text-anchor="middle" font-size="15" fill="#43576a">10</text>
+<line x1="377.57" y1="95.00" x2="377.57" y2="426.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="377.57" y="449.00" text-anchor="middle" font-size="15" fill="#43576a">20</text>
+<line x1="450.86" y1="95.00" x2="450.86" y2="426.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="450.86" y="449.00" text-anchor="middle" font-size="15" fill="#43576a">30</text>
+<line x1="524.14" y1="95.00" x2="524.14" y2="426.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="524.14" y="449.00" text-anchor="middle" font-size="15" fill="#43576a">40</text>
+<line x1="597.43" y1="95.00" x2="597.43" y2="426.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="597.43" y="449.00" text-anchor="middle" font-size="15" fill="#43576a">50</text>
+<line x1="670.71" y1="95.00" x2="670.71" y2="426.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="670.71" y="449.00" text-anchor="middle" font-size="15" fill="#43576a">60</text>
+<line x1="744.00" y1="95.00" x2="744.00" y2="426.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="744.00" y="449.00" text-anchor="middle" font-size="15" fill="#43576a">70</text>
+<text x="487.50" y="474.00" text-anchor="middle" font-size="15" fill="#43576a">Strict keyword recall (%)</text>
+<text x="27.00" y="121.00" text-anchor="start" font-size="15" fill="#172636">A0 pretrained</text>
+<rect x="231.00" y="107.00" width="157.00" height="13.00" rx="2" fill="#285981"/>
+<text x="395.00" y="118.00" text-anchor="start" font-size="13" fill="#172636">21.42</text>
+<text x="27.00" y="158.00" text-anchor="start" font-size="15" fill="#172636">Full FT</text>
+<rect x="231.00" y="144.00" width="453.45" height="13.00" rx="2" fill="#285981"/>
+<text x="691.45" y="155.00" text-anchor="start" font-size="13" fill="#172636">61.87</text>
+<text x="27.00" y="195.00" text-anchor="start" font-size="15" fill="#172636">Partial FT</text>
+<rect x="231.00" y="181.00" width="284.57" height="13.00" rx="2" fill="#285981"/>
+<text x="522.57" y="192.00" text-anchor="start" font-size="13" fill="#172636">38.83</text>
+<text x="27.00" y="232.00" text-anchor="start" font-size="15" fill="#172636">LoRA</text>
+<rect x="231.00" y="218.00" width="229.31" height="13.00" rx="2" fill="#285981"/>
+<text x="467.31" y="229.00" text-anchor="start" font-size="13" fill="#172636">31.29</text>
+<text x="27.00" y="269.00" text-anchor="start" font-size="15" fill="#172636">CSSVD-inspired</text>
+<rect x="231.00" y="255.00" width="275.79" height="13.00" rx="2" fill="#285981"/>
+<text x="513.79" y="266.00" text-anchor="start" font-size="13" fill="#172636">37.63</text>
+<text x="27.00" y="306.00" text-anchor="start" font-size="15" fill="#172636">Full FT, lower LR</text>
+<rect x="231.00" y="292.00" width="316.59" height="13.00" rx="2" fill="#285981"/>
+<text x="554.59" y="303.00" text-anchor="start" font-size="13" fill="#172636">43.20</text>
+<text x="27.00" y="343.00" text-anchor="start" font-size="15" fill="#172636">Full FT + KBS</text>
+<rect x="231.00" y="329.00" width="462.23" height="13.00" rx="2" fill="#285981"/>
+<text x="700.23" y="340.00" text-anchor="start" font-size="13" fill="#172636">63.07</text>
+<text x="27.00" y="380.00" text-anchor="start" font-size="15" fill="#172636">CSSVD-inspired + KBS</text>
+<rect x="231.00" y="366.00" width="282.50" height="13.00" rx="2" fill="#285981"/>
+<text x="520.50" y="377.00" text-anchor="start" font-size="13" fill="#172636">38.55</text>
+<text x="27.00" y="417.00" text-anchor="start" font-size="15" fill="#172636" font-weight="650">E3</text>
+<rect x="231.00" y="403.00" width="306.78" height="13.00" rx="2" fill="#137665"/>
+<text x="544.78" y="414.00" text-anchor="start" font-size="13" fill="#172636">41.86</text>
+</g>
+</svg>

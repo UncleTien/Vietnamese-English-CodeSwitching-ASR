@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 419" role="img" aria-labelledby="heading detail">
+<title id="heading">Keyword type frequency</title>
+<desc id="detail">Pinned CodeSwitch_OM inventory · each row groups types by labeled occurrences</desc>
+<rect width="850" height="419" fill="#ffffff" rx="16"/>
+<g font-family="system-ui, -apple-system, sans-serif" fill="#172636">
+<text x="27.00" y="37.00" text-anchor="start" font-size="24" fill="#172636" font-weight="650">Keyword type frequency</text>
+<text x="27.00" y="64.00" text-anchor="start" font-size="15" fill="#43576a">Pinned CodeSwitch_OM inventory · each row groups types by labeled occurrences</text>
+<line x1="231.00" y1="95.00" x2="231.00" y2="352.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="231.00" y="375.00" text-anchor="middle" font-size="15" fill="#43576a">0</text>
+<line x1="316.50" y1="95.00" x2="316.50" y2="352.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="316.50" y="375.00" text-anchor="middle" font-size="15" fill="#43576a">150</text>
+<line x1="402.00" y1="95.00" x2="402.00" y2="352.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="402.00" y="375.00" text-anchor="middle" font-size="15" fill="#43576a">300</text>
+<line x1="487.50" y1="95.00" x2="487.50" y2="352.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="487.50" y="375.00" text-anchor="middle" font-size="15" fill="#43576a">450</text>
+<line x1="573.00" y1="95.00" x2="573.00" y2="352.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="573.00" y="375.00" text-anchor="middle" font-size="15" fill="#43576a">600</text>
+<line x1="658.50" y1="95.00" x2="658.50" y2="352.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="658.50" y="375.00" text-anchor="middle" font-size="15" fill="#43576a">750</text>
+<line x1="744.00" y1="95.00" x2="744.00" y2="352.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="744.00" y="375.00" text-anchor="middle" font-size="15" fill="#43576a">900</text>
+<text x="487.50" y="400.00" text-anchor="middle" font-size="15" fill="#43576a">Number of keyword types</text>
+<text x="27.00" y="121.00" text-anchor="start" font-size="15" fill="#172636">1</text>
+<rect x="231.00" y="107.00" width="52.44" height="13.00" rx="2" fill="#285981"/>
+<text x="290.44" y="118.00" text-anchor="start" font-size="13" fill="#172636">92</text>
+<text x="27.00" y="158.00" text-anchor="start" font-size="15" fill="#172636">2</text>
+<rect x="231.00" y="144.00" width="51.30" height="13.00" rx="2" fill="#285981"/>
+<text x="289.30" y="155.00" text-anchor="start" font-size="13" fill="#172636">90</text>
+<text x="27.00" y="195.00" text-anchor="start" font-size="15" fill="#172636">3–5</text>
+<rect x="231.00" y="181.00" width="125.97" height="13.00" rx="2" fill="#285981"/>
+<text x="363.97" y="192.00" text-anchor="start" font-size="13" fill="#172636">221</text>
+<text x="27.00" y="232.00" text-anchor="start" font-size="15" fill="#172636">6–10</text>
+<rect x="231.00" y="218.00" width="174.99" height="13.00" rx="2" fill="#285981"/>
+<text x="412.99" y="229.00" text-anchor="start" font-size="13" fill="#172636">307</text>
+<text x="27.00" y="269.00" text-anchor="start" font-size="15" fill="#172636">11–20</text>
+<rect x="231.00" y="255.00" width="285.57" height="13.00" rx="2" fill="#285981"/>
+<text x="523.57" y="266.00" text-anchor="start" font-size="13" fill="#172636">501</text>
+<text x="27.00" y="306.00" text-anchor="start" font-size="15" fill="#172636">21–40</text>
+<rect x="231.00" y="292.00" width="479.37" height="13.00" rx="2" fill="#285981"/>
+<text x="717.37" y="303.00" text-anchor="start" font-size="13" fill="#172636">841</text>
+<text x="27.00" y="343.00" text-anchor="start" font-size="15" fill="#172636">41–62</text>
+<rect x="231.00" y="329.00" width="190.38" height="13.00" rx="2" fill="#285981"/>
+<text x="428.38" y="340.00" text-anchor="start" font-size="13" fill="#172636">334</text>
+</g>
+</svg>

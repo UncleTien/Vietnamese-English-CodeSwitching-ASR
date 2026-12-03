@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 382" role="img" aria-labelledby="heading detail">
+<title id="heading">English keyword recognition</title>
+<desc id="detail">Held-out CodeSwitch_OM · 4,349 eligible labeled occurrences</desc>
+<rect width="850" height="382" fill="#ffffff" rx="16"/>
+<g font-family="system-ui, -apple-system, sans-serif" fill="#172636">
+<text x="27.00" y="37.00" text-anchor="start" font-size="24" fill="#172636" font-weight="650">English keyword recognition</text>
+<text x="27.00" y="64.00" text-anchor="start" font-size="15" fill="#43576a">Held-out CodeSwitch_OM · 4,349 eligible labeled occurrences</text>
+<line x1="231.00" y1="95.00" x2="231.00" y2="315.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="231.00" y="338.00" text-anchor="middle" font-size="15" fill="#43576a">0</text>
+<line x1="333.60" y1="95.00" x2="333.60" y2="315.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="333.60" y="338.00" text-anchor="middle" font-size="15" fill="#43576a">10</text>
+<line x1="436.20" y1="95.00" x2="436.20" y2="315.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="436.20" y="338.00" text-anchor="middle" font-size="15" fill="#43576a">20</text>
+<line x1="538.80" y1="95.00" x2="538.80" y2="315.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="538.80" y="338.00" text-anchor="middle" font-size="15" fill="#43576a">30</text>
+<line x1="641.40" y1="95.00" x2="641.40" y2="315.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="641.40" y="338.00" text-anchor="middle" font-size="15" fill="#43576a">40</text>
+<line x1="744.00" y1="95.00" x2="744.00" y2="315.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="744.00" y="338.00" text-anchor="middle" font-size="15" fill="#43576a">50</text>
+<text x="487.50" y="363.00" text-anchor="middle" font-size="15" fill="#43576a">Strict keyword recall (%)</text>
+<text x="27.00" y="121.00" text-anchor="start" font-size="15" fill="#172636">A0 pretrained</text>
+<rect x="231.00" y="107.00" width="232.14" height="13.00" rx="2" fill="#285981"/>
+<text x="470.14" y="118.00" text-anchor="start" font-size="13" fill="#172636">22.63</text>
+<text x="27.00" y="158.00" text-anchor="start" font-size="15" fill="#172636" font-weight="650">E3</text>
+<rect x="231.00" y="144.00" width="414.50" height="13.00" rx="2" fill="#137665"/>
+<text x="652.50" y="155.00" text-anchor="start" font-size="13" fill="#172636">40.40</text>
+<text x="27.00" y="195.00" text-anchor="start" font-size="15" fill="#172636">E1</text>
+<rect x="231.00" y="181.00" width="403.18" height="13.00" rx="2" fill="#285981"/>
+<text x="641.18" y="192.00" text-anchor="start" font-size="13" fill="#172636">39.30</text>
+<text x="27.00" y="232.00" text-anchor="start" font-size="15" fill="#172636">CSSVD-inspired + KBS</text>
+<rect x="231.00" y="218.00" width="383.36" height="13.00" rx="2" fill="#285981"/>
+<text x="621.36" y="229.00" text-anchor="start" font-size="13" fill="#172636">37.36</text>
+<text x="27.00" y="269.00" text-anchor="start" font-size="15" fill="#172636">CSSVD-inspired</text>
+<rect x="231.00" y="255.00" width="385.49" height="13.00" rx="2" fill="#285981"/>
+<text x="623.49" y="266.00" text-anchor="start" font-size="13" fill="#172636">37.57</text>
+<text x="27.00" y="306.00" text-anchor="start" font-size="15" fill="#172636">Full FT, lower LR</text>
+<rect x="231.00" y="292.00" width="432.43" height="13.00" rx="2" fill="#285981"/>
+<text x="670.43" y="303.00" text-anchor="start" font-size="13" fill="#172636">42.15</text>
+</g>
+</svg>

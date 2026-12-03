@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 430" role="img" aria-labelledby="heading detail">
+<title id="heading">Word and character error rates</title>
+<desc id="detail">Held-out CodeSwitch_OM · WER (upper bar) and CER (lower bar)</desc>
+<rect width="850" height="430" fill="#ffffff" rx="16"/>
+<g font-family="system-ui, -apple-system, sans-serif" fill="#172636">
+<text x="27.00" y="37.00" text-anchor="start" font-size="24" fill="#172636" font-weight="650">Word and character error rates</text>
+<text x="27.00" y="64.00" text-anchor="start" font-size="15" fill="#43576a">Held-out CodeSwitch_OM · WER (upper bar) and CER (lower bar)</text>
+<line x1="231.00" y1="95.00" x2="231.00" y2="363.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="231.00" y="386.00" text-anchor="middle" font-size="15" fill="#43576a">0</text>
+<line x1="359.25" y1="95.00" x2="359.25" y2="363.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="359.25" y="386.00" text-anchor="middle" font-size="15" fill="#43576a">4</text>
+<line x1="487.50" y1="95.00" x2="487.50" y2="363.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="487.50" y="386.00" text-anchor="middle" font-size="15" fill="#43576a">8</text>
+<line x1="615.75" y1="95.00" x2="615.75" y2="363.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="615.75" y="386.00" text-anchor="middle" font-size="15" fill="#43576a">12</text>
+<line x1="744.00" y1="95.00" x2="744.00" y2="363.00" stroke="#d8e3e8" stroke-width="1"/>
+<text x="744.00" y="386.00" text-anchor="middle" font-size="15" fill="#43576a">16</text>
+<text x="487.50" y="411.00" text-anchor="middle" font-size="15" fill="#43576a">Error rate (%)</text>
+<text x="27.00" y="121.00" text-anchor="start" font-size="15" fill="#172636">A0 pretrained</text>
+<rect x="231.00" y="101.00" width="448.43" height="13.00" rx="2" fill="#285981"/>
+<text x="686.43" y="112.00" text-anchor="start" font-size="13" fill="#172636">13.99</text>
+<rect x="231.00" y="119.00" width="331.63" height="13.00" rx="2" fill="#60778d"/>
+<text x="569.63" y="130.00" text-anchor="start" font-size="13" fill="#172636">10.34</text>
+<text x="27.00" y="166.00" text-anchor="start" font-size="15" fill="#172636" font-weight="650">E3</text>
+<rect x="231.00" y="146.00" width="364.89" height="13.00" rx="2" fill="#285981"/>
+<text x="602.89" y="157.00" text-anchor="start" font-size="13" fill="#172636">11.38</text>
+<rect x="231.00" y="164.00" width="241.51" height="13.00" rx="2" fill="#60778d"/>
+<text x="479.51" y="175.00" text-anchor="start" font-size="13" fill="#172636">7.53</text>
+<text x="27.00" y="211.00" text-anchor="start" font-size="15" fill="#172636">E1</text>
+<rect x="231.00" y="191.00" width="369.28" height="13.00" rx="2" fill="#285981"/>
+<text x="607.28" y="202.00" text-anchor="start" font-size="13" fill="#172636">11.52</text>
+<rect x="231.00" y="209.00" width="243.59" height="13.00" rx="2" fill="#60778d"/>
+<text x="481.59" y="220.00" text-anchor="start" font-size="13" fill="#172636">7.60</text>
+<text x="27.00" y="256.00" text-anchor="start" font-size="15" fill="#172636">CSSVD-inspired + KBS</text>
+<rect x="231.00" y="236.00" width="378.51" height="13.00" rx="2" fill="#285981"/>
+<text x="616.51" y="247.00" text-anchor="start" font-size="13" fill="#172636">11.81</text>
+<rect x="231.00" y="254.00" width="253.54" height="13.00" rx="2" fill="#60778d"/>
+<text x="491.54" y="265.00" text-anchor="start" font-size="13" fill="#172636">7.91</text>
+<text x="27.00" y="301.00" text-anchor="start" font-size="15" fill="#172636">CSSVD-inspired</text>
+<rect x="231.00" y="281.00" width="384.28" height="13.00" rx="2" fill="#285981"/>
+<text x="622.28" y="292.00" text-anchor="start" font-size="13" fill="#172636">11.99</text>
+<rect x="231.00" y="299.00" width="256.91" height="13.00" rx="2" fill="#60778d"/>
+<text x="494.91" y="310.00" text-anchor="start" font-size="13" fill="#172636">8.01</text>
+<text x="27.00" y="346.00" text-anchor="start" font-size="15" fill="#172636">Full FT, lower LR</text>
+<rect x="231.00" y="326.00" width="361.81" height="13.00" rx="2" fill="#285981"/>
+<text x="599.81" y="337.00" text-anchor="start" font-size="13" fill="#172636">11.28</text>
+<rect x="231.00" y="344.00" width="243.49" height="13.00" rx="2" fill="#60778d"/>
+<text x="481.49" y="355.00" text-anchor="start" font-size="13" fill="#172636">7.59</text>
+</g>
+</svg>
