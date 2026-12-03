@@ -127,7 +127,7 @@ C1 paired analyses use utterance-level resampling. Shared speakers or sources co
 
 The final design applies the same seed, virtual-epoch schedule, checkpoint step, and interpolation coefficient to both arms. The primary paired contrast is post-interpolation Diverse minus Control strict recall on types that occur **1–4 times in Pool A**. Success requires a positive point difference and a paired channel-bootstrap interval with lower bound above zero. Secondary measures include overall strict recall, WER/CER, KFP, and FLEURS Vietnamese retention. The overall recall margin is **−1.0 point** versus matched Control and the FLEURS WER margin is **+0.50 points** versus A0. E3 is a historical comparator.
 
-The final near-duplicate screen found zero confirmation or FLEURS audio matches to either training component under the frozen detector. It flagged 187 possible overlaps within training across the two corpus components, involving 148 new-pool clips and about 0.37 hours of that pool. The screen has known sensitivity limits, and speaker and pretraining overlap are unresolved. Data staging and readiness checks are evidence of preparation. No E6 scoring artifact was verified at the publication cutoff.
+The final near-duplicate screen found zero confirmation or FLEURS audio matches to either training component under the frozen detector. It flagged 187 possible overlaps within training across the two corpus components, involving 148 new-pool clips and about 0.37 hours of that pool. The screen has known sensitivity limits, and speaker and pretraining overlap are unresolved. The private training-data upload was verified. Kaggle rejected the first paired job submission before execution, so the two-arm comparison has no model scores.
 
 ## Evidence and figures
 

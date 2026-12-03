@@ -12,7 +12,7 @@ sh scripts/test_cpu.sh
 python docs/figures/render_figures.py
 ```
 
-The test runner exercises synthetic audio materialization, text and keyword handling, the fine-tuning implementation, and evaluation using synthetic inputs. It omits a G2 check that needs the protected validation reference and two DDP checks that require a local listener. The figure renderer uses only Python's standard library and `docs/figures/aggregate_metrics.json`.
+The test runner exercises synthetic audio materialization, text and keyword handling, the fine-tuning implementation, and evaluation using synthetic inputs. It omits a G2 check that needs the protected validation reference two DDP checks that require a local listener, and one OpenMP subprocess check. The figure renderer uses only Python's standard library and `docs/figures/aggregate_metrics.json`.
 
 ## Source layout
 

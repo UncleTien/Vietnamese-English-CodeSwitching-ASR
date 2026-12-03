@@ -133,7 +133,7 @@ On the held-out set, E3 reduced word deletions from **5,656 to 3,497**. Substitu
 
 ## Research status and roadmap
 
-**Research in Progress as of 3 December 2026.** G2 baseline, G3 fine-tuning comparisons, G4 selection, and G5 held-out confirmation have measured results. G6/E6 has frozen its design and evaluation code, completed dataset and CPU readiness checks, and entered private training-data staging. This snapshot contains no verified E6 model evaluation. The new confirmation set uses 1,258 audio-verified clips, including 321 rare-keyword occurrences across 102 channels.
+**Research in Progress as of 3 December 2026.** G2 baseline, G3 fine-tuning comparisons, G4 selection, and G5 held-out confirmation have measured results. G6/E6 has frozen its design and evaluation code, completed dataset and CPU readiness checks, and verified private training-data staging. Kaggle rejected the first job submission before execution. E6 training has yet to run and there are no model scores. The new confirmation set uses 1,258 audio-verified clips, including 321 rare-keyword occurrences across 102 channels.
 
 ```mermaid
 flowchart LR
