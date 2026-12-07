@@ -1,0 +1,561 @@
+{
+ "checks": [
+  {
+   "name": "reference_words",
+   "recomputed": 44837.0,
+   "stored": 44837,
+   "ok": true
+  },
+  {
+   "name": "utterances",
+   "recomputed": 1710,
+   "stored": 1710,
+   "ok": true
+  },
+  {
+   "name": "videos",
+   "recomputed": 1019,
+   "stored": 1019,
+   "ok": true
+  },
+  {
+   "name": "X0g WER",
+   "recomputed": 18.667618261703502,
+   "stored": 18.667618261703502,
+   "ok": true
+  },
+  {
+   "name": "X0g CER",
+   "recomputed": 16.20508910702373,
+   "stored": 16.20508910702373,
+   "ok": true
+  },
+  {
+   "name": "X0g TP",
+   "recomputed": 1.0,
+   "stored": 1,
+   "ok": true
+  },
+  {
+   "name": "X0g FP",
+   "recomputed": 0.0,
+   "stored": 0,
+   "ok": true
+  },
+  {
+   "name": "X0b WER",
+   "recomputed": 18.560563820059325,
+   "stored": 18.560563820059325,
+   "ok": true
+  },
+  {
+   "name": "X0b CER",
+   "recomputed": 16.11931764033165,
+   "stored": 16.11931764033165,
+   "ok": true
+  },
+  {
+   "name": "X0b TP",
+   "recomputed": 1.0,
+   "stored": 1,
+   "ok": true
+  },
+  {
+   "name": "X0b FP",
+   "recomputed": 0.0,
+   "stored": 0,
+   "ok": true
+  },
+  {
+   "name": "X1 TP",
+   "recomputed": 16.0,
+   "stored": 16,
+   "ok": true
+  },
+  {
+   "name": "X1 FP",
+   "recomputed": 22.0,
+   "stored": 22,
+   "ok": true
+  },
+  {
+   "name": "X1 FN",
+   "recomputed": 95.0,
+   "stored": 95,
+   "ok": true
+  },
+  {
+   "name": "X1 WER",
+   "recomputed": 18.852733233713227,
+   "stored": 18.852733233713227,
+   "ok": true
+  },
+  {
+   "name": "X1 CER",
+   "recomputed": 16.5697766765145,
+   "stored": 16.5697766765145,
+   "ok": true
+  },
+  {
+   "name": "X1 dWER",
+   "recomputed": 0.2921694136539019,
+   "stored": 0.2921694136539019,
+   "ok": true
+  },
+  {
+   "name": "X1 excess events (system-only)",
+   "recomputed": 22.0,
+   "stored": 22,
+   "ok": true
+  },
+  {
+   "name": "X1 excess/1000",
+   "recomputed": 0.49066619086914826,
+   "stored": 0.49066619086914826,
+   "ok": true
+  },
+  {
+   "name": "X1 recall",
+   "recomputed": 14.414414414414415,
+   "stored": 14.414414414414415,
+   "ok": true
+  },
+  {
+   "name": "X1 dRecall",
+   "recomputed": 13.513513513513514,
+   "stored": 13.513513513513514,
+   "ok": true
+  },
+  {
+   "name": "X1 precision",
+   "recomputed": 42.10526315789474,
+   "stored": 42.10526315789474,
+   "ok": true
+  },
+  {
+   "name": "X1 F1",
+   "recomputed": 21.476510067114095,
+   "stored": 21.476510067114095,
+   "ok": true
+  },
+  {
+   "name": "X2 TP",
+   "recomputed": 0.0,
+   "stored": 0,
+   "ok": true
+  },
+  {
+   "name": "X2 FP",
+   "recomputed": 8.0,
+   "stored": 8,
+   "ok": true
+  },
+  {
+   "name": "X2 FN",
+   "recomputed": 0.0,
+   "stored": 0,
+   "ok": true
+  },
+  {
+   "name": "X2 WER",
+   "recomputed": 18.877266543256685,
+   "stored": 18.877266543256685,
+   "ok": true
+  },
+  {
+   "name": "X2 CER",
+   "recomputed": 16.460497474506813,
+   "stored": 16.460497474506813,
+   "ok": true
+  },
+  {
+   "name": "X2 dWER",
+   "recomputed": 0.3167027231973593,
+   "stored": 0.3167027231973593,
+   "ok": true
+  },
+  {
+   "name": "X2 excess events (system-only)",
+   "recomputed": 8.0,
+   "stored": 8,
+   "ok": true
+  },
+  {
+   "name": "X2 excess/1000",
+   "recomputed": 0.178424069406963,
+   "stored": 0.178424069406963,
+   "ok": true
+  },
+  {
+   "name": "X5 TP",
+   "recomputed": 3.0,
+   "stored": 3,
+   "ok": true
+  },
+  {
+   "name": "X5 FP",
+   "recomputed": 6.0,
+   "stored": 6,
+   "ok": true
+  },
+  {
+   "name": "X5 FN",
+   "recomputed": 108.0,
+   "stored": 108,
+   "ok": true
+  },
+  {
+   "name": "X5 WER",
+   "recomputed": 18.56725472266209,
+   "stored": 18.56725472266209,
+   "ok": true
+  },
+  {
+   "name": "X5 CER",
+   "recomputed": 16.11995298452937,
+   "stored": 16.11995298452937,
+   "ok": true
+  },
+  {
+   "name": "X5 dWER",
+   "recomputed": 0.006690902602761112,
+   "stored": 0.006690902602761112,
+   "ok": true
+  },
+  {
+   "name": "X5 excess events (system-only)",
+   "recomputed": 6.0,
+   "stored": 6,
+   "ok": true
+  },
+  {
+   "name": "X5 excess/1000",
+   "recomputed": 0.13381805205522224,
+   "stored": 0.13381805205522224,
+   "ok": true
+  },
+  {
+   "name": "X5 recall",
+   "recomputed": 2.7027027027027026,
+   "stored": 2.7027027027027026,
+   "ok": true
+  },
+  {
+   "name": "X5 dRecall",
+   "recomputed": 1.8018018018018018,
+   "stored": 1.8018018018018018,
+   "ok": true
+  },
+  {
+   "name": "X3 TP",
+   "recomputed": 31.0,
+   "stored": 31,
+   "ok": true
+  },
+  {
+   "name": "X3 FP",
+   "recomputed": 59.0,
+   "stored": 59,
+   "ok": true
+  },
+  {
+   "name": "X3 FN",
+   "recomputed": 80.0,
+   "stored": 80,
+   "ok": true
+  },
+  {
+   "name": "X3 WER",
+   "recomputed": 18.598478934808305,
+   "stored": 18.598478934808305,
+   "ok": true
+  },
+  {
+   "name": "X3 CER",
+   "recomputed": 16.167603799358304,
+   "stored": 16.167603799358304,
+   "ok": true
+  },
+  {
+   "name": "X3 dWER",
+   "recomputed": -0.06913932689519817,
+   "stored": -0.06913932689519817,
+   "ok": true
+  },
+  {
+   "name": "X3 excess events (system-only)",
+   "recomputed": 59.0,
+   "stored": 59,
+   "ok": true
+  },
+  {
+   "name": "X3 excess/1000",
+   "recomputed": 1.3158775118763522,
+   "stored": 1.3158775118763522,
+   "ok": true
+  },
+  {
+   "name": "X3 recall",
+   "recomputed": 27.92792792792793,
+   "stored": 27.92792792792793,
+   "ok": true
+  },
+  {
+   "name": "X3 dRecall",
+   "recomputed": 27.027027027027028,
+   "stored": 27.027027027027028,
+   "ok": true
+  },
+  {
+   "name": "X3 precision",
+   "recomputed": 34.44444444444444,
+   "stored": 34.44444444444444,
+   "ok": true
+  },
+  {
+   "name": "X3 F1",
+   "recomputed": 30.845771144278608,
+   "stored": 30.845771144278608,
+   "ok": true
+  },
+  {
+   "name": "X4 TP",
+   "recomputed": 0.0,
+   "stored": 0,
+   "ok": true
+  },
+  {
+   "name": "X4 FP",
+   "recomputed": 40.0,
+   "stored": 40,
+   "ok": true
+  },
+  {
+   "name": "X4 FN",
+   "recomputed": 0.0,
+   "stored": 0,
+   "ok": true
+  },
+  {
+   "name": "X4 WER",
+   "recomputed": 18.676539465173853,
+   "stored": 18.676539465173853,
+   "ok": true
+  },
+  {
+   "name": "X4 CER",
+   "recomputed": 16.23495028431653,
+   "stored": 16.23495028431653,
+   "ok": true
+  },
+  {
+   "name": "X4 dWER",
+   "recomputed": 0.00892120347034815,
+   "stored": 0.00892120347034815,
+   "ok": true
+  },
+  {
+   "name": "X4 excess events (system-only)",
+   "recomputed": 40.0,
+   "stored": 40,
+   "ok": true
+  },
+  {
+   "name": "X4 excess/1000",
+   "recomputed": 0.892120347034815,
+   "stored": 0.892120347034815,
+   "ok": true
+  },
+  {
+   "name": "X6 TP",
+   "recomputed": 26.0,
+   "stored": 26,
+   "ok": true
+  },
+  {
+   "name": "X6 FP",
+   "recomputed": 33.0,
+   "stored": 33,
+   "ok": true
+  },
+  {
+   "name": "X6 FN",
+   "recomputed": 85.0,
+   "stored": 85,
+   "ok": true
+  },
+  {
+   "name": "X6 WER",
+   "recomputed": 18.611860740013828,
+   "stored": 18.611860740013828,
+   "ok": true
+  },
+  {
+   "name": "X6 CER",
+   "recomputed": 16.160615013183392,
+   "stored": 16.160615013183392,
+   "ok": true
+  },
+  {
+   "name": "X6 dWER",
+   "recomputed": -0.05575752168967594,
+   "stored": -0.05575752168967594,
+   "ok": true
+  },
+  {
+   "name": "X6 excess events (system-only)",
+   "recomputed": 33.0,
+   "stored": 33,
+   "ok": true
+  },
+  {
+   "name": "X6 excess/1000",
+   "recomputed": 0.7359992863037224,
+   "stored": 0.7359992863037224,
+   "ok": true
+  },
+  {
+   "name": "X6 recall",
+   "recomputed": 23.423423423423422,
+   "stored": 23.423423423423422,
+   "ok": true
+  },
+  {
+   "name": "X6 dRecall",
+   "recomputed": 22.52252252252252,
+   "stored": 22.52252252252252,
+   "ok": true
+  },
+  {
+   "name": "X6 precision",
+   "recomputed": 44.067796610169495,
+   "stored": 44.067796610169495,
+   "ok": true
+  },
+  {
+   "name": "X6 F1",
+   "recomputed": 30.588235294117645,
+   "stored": 30.588235294117645,
+   "ok": true
+  },
+  {
+   "name": "X7 TP",
+   "recomputed": 25.0,
+   "stored": 25,
+   "ok": true
+  },
+  {
+   "name": "X7 FP",
+   "recomputed": 37.0,
+   "stored": 37,
+   "ok": true
+  },
+  {
+   "name": "X7 FN",
+   "recomputed": 86.0,
+   "stored": 86,
+   "ok": true
+  },
+  {
+   "name": "X7 WER",
+   "recomputed": 18.611860740013828,
+   "stored": 18.611860740013828,
+   "ok": true
+  },
+  {
+   "name": "X7 CER",
+   "recomputed": 16.16887448775374,
+   "stored": 16.16887448775374,
+   "ok": true
+  },
+  {
+   "name": "X7 dWER",
+   "recomputed": -0.05575752168967594,
+   "stored": -0.05575752168967594,
+   "ok": true
+  },
+  {
+   "name": "X7 excess events (system-only)",
+   "recomputed": 37.0,
+   "stored": 37,
+   "ok": true
+  },
+  {
+   "name": "X7 excess/1000",
+   "recomputed": 0.8252113210072038,
+   "stored": 0.8252113210072038,
+   "ok": true
+  },
+  {
+   "name": "X7 recall",
+   "recomputed": 22.52252252252252,
+   "stored": 22.52252252252252,
+   "ok": true
+  },
+  {
+   "name": "X7 dRecall",
+   "recomputed": 21.62162162162162,
+   "stored": 21.62162162162162,
+   "ok": true
+  },
+  {
+   "name": "X7 precision",
+   "recomputed": 40.32258064516129,
+   "stored": 40.32258064516129,
+   "ok": true
+  },
+  {
+   "name": "X7 F1",
+   "recomputed": 28.90173410404624,
+   "stored": 28.90173410404624,
+   "ok": true
+  }
+ ],
+ "max_abs_diff": {},
+ "bootstrap_ci_max_abs_deviation_pp_or_per1000": 0.3968253968253972,
+ "bootstrap_ci_note": "independent routine, seed 777, integer draws; deviation = Monte-Carlo scale",
+ "tiebreak_sensitivity": {
+  "X1": {
+   "tp_alt": 16,
+   "fp_alt": 22,
+   "wer_alt_equal": true
+  },
+  "X3": {
+   "tp_alt": 31,
+   "fp_alt": 59,
+   "wer_alt_equal": true
+  },
+  "X5": {
+   "tp_alt": 3,
+   "fp_alt": 6,
+   "wer_alt_equal": true
+  },
+  "X6": {
+   "tp_alt": 26,
+   "fp_alt": 33,
+   "wer_alt_equal": true
+  },
+  "X7": {
+   "tp_alt": 25,
+   "fp_alt": 37,
+   "wer_alt_equal": true
+  }
+ },
+ "exclusions": {
+  "excluded_words": 98,
+  "excluded_glossary_occurrences": 0
+ },
+ "glossary_occurrences_evaluated": 111,
+ "utterances_without_glossary": 1608,
+ "run_ledger_files": 1,
+ "run_wall_s": 2544.2096118927,
+ "run_sum_component_s": 2174.18,
+ "audio_s": 12098.8319375,
+ "audio_s_vs_profile_included_s": [
+  12098.8319375,
+  12098.831995464852
+ ],
+ "all_checks_ok": true,
+ "n_checks": 85,
+ "failed": []
+}

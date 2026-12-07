@@ -1,0 +1,281 @@
+{
+ "note": "synthetic noise model; relative behaviour only",
+ "wall_s": 196.04090404510498,
+ "settings": [
+  {
+   "n": 10,
+   "L": 4,
+   "shared": 0.0,
+   "original": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta1": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "length_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "prefix_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   }
+  },
+  {
+   "n": 50,
+   "L": 4,
+   "shared": 0.0,
+   "original": {
+    "false_accepts_per_null_utt": 0.025,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta1": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "length_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "prefix_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   }
+  },
+  {
+   "n": 250,
+   "L": 4,
+   "shared": 0.0,
+   "original": {
+    "false_accepts_per_null_utt": 0.15,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta1": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "length_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "prefix_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   }
+  },
+  {
+   "n": 1000,
+   "L": 4,
+   "shared": 0.0,
+   "original": {
+    "false_accepts_per_null_utt": 0.417,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta1": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "length_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "prefix_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   }
+  },
+  {
+   "n": 250,
+   "L": 2,
+   "shared": 0.0,
+   "original": {
+    "false_accepts_per_null_utt": 7.958,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta1": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 0.033
+   },
+   "length_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 0.033
+   },
+   "prefix_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 0.033
+   }
+  },
+  {
+   "n": 250,
+   "L": 3,
+   "shared": 0.0,
+   "original": {
+    "false_accepts_per_null_utt": 1.342,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta1": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "length_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "prefix_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   }
+  },
+  {
+   "n": 250,
+   "L": 6,
+   "shared": 0.0,
+   "original": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta1": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "length_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "prefix_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   }
+  },
+  {
+   "n": 250,
+   "L": 8,
+   "shared": 0.0,
+   "original": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta1": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "length_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "prefix_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   }
+  },
+  {
+   "n": 250,
+   "L": 4,
+   "shared": 0.0,
+   "original": {
+    "false_accepts_per_null_utt": 0.15,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta1": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "length_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "prefix_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   }
+  },
+  {
+   "n": 250,
+   "L": 4,
+   "shared": 0.5,
+   "original": {
+    "false_accepts_per_null_utt": 0.125,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta1": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "length_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "prefix_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   }
+  },
+  {
+   "n": 250,
+   "L": 4,
+   "shared": 0.9,
+   "original": {
+    "false_accepts_per_null_utt": 0.092,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta1": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "size_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "length_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   },
+   "prefix_eta2": {
+    "false_accepts_per_null_utt": 0.0,
+    "planted_keyword_found": 1.0
+   }
+  }
+ ]
+}

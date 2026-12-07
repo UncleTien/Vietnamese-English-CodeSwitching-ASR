@@ -1,0 +1,19 @@
+{
+ "times_s": {
+  "features": 5.99,
+  "encoder": 411.04,
+  "greedy": 39.54,
+  "beam_nograph": 425.5,
+  "beam_X1": 418.28,
+  "beam_X2": 414.51,
+  "beam_X5": 413.53,
+  "spotter_X3": 11.83,
+  "spotter_X4": 11.0,
+  "spotter_X6": 11.83,
+  "spotter_X7": 11.13
+ },
+ "audio_s_this_session": 12098.8319375,
+ "wall_s_this_session": 2544.2096118927,
+ "peak_rss_gib": 1.31982421875,
+ "resumed_from": 0
+}
